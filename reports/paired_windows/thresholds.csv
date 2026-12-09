@@ -1,0 +1,10 @@
+patch,method,threshold,rule
+32,gradient,0.0070376754357096205,Training-positive 10th percentile (lower); predict positive if score >= threshold
+32,raw,0.09646366148976332,Training-positive 10th percentile (lower); predict positive if score >= threshold
+32,projected,0.09819365763467224,Training-positive 10th percentile (lower); predict positive if score >= threshold
+64,gradient,0.005009651358267363,Training-positive 10th percentile (lower); predict positive if score >= threshold
+64,raw,0.09891056066896933,Training-positive 10th percentile (lower); predict positive if score >= threshold
+64,projected,0.09226747635680908,Training-positive 10th percentile (lower); predict positive if score >= threshold
+128,gradient,0.0037067418482590025,Training-positive 10th percentile (lower); predict positive if score >= threshold
+128,raw,0.10589031405494898,Training-positive 10th percentile (lower); predict positive if score >= threshold
+128,projected,0.10421870965737975,Training-positive 10th percentile (lower); predict positive if score >= threshold

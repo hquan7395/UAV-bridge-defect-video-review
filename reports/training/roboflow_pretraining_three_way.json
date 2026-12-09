@@ -1,0 +1,500 @@
+{
+  "ultralytics_version": "8.4.209",
+  "model": "YOLO11n",
+  "uav_validation": {
+    "images": 89,
+    "boxes": 507,
+    "class_counts": {
+      "Crack": 46,
+      "ACrack": 5,
+      "Efflorescence": 101,
+      "WConccor": 7,
+      "Spalling": 40,
+      "Wetspot": 50,
+      "Rust": 245,
+      "ExposedRebars": 13
+    },
+    "unique_image_hashes": 85
+  },
+  "four_class_external_pretraining": {
+    "best_epoch": 40,
+    "completed_epochs": 40,
+    "training_loop_seconds": 168.628,
+    "best_logged_map50": 0.29891,
+    "best_logged_map50_95": 0.14368,
+    "checkpoint": "reports/training/roboflow_yolo11n_four_class_pretrain/weights/best.pt",
+    "class_names": {
+      "0": "Crack",
+      "1": "ExposedRebars",
+      "2": "Spalling",
+      "3": "stain"
+    },
+    "matched_uav_head_classes": [
+      "Crack",
+      "Spalling",
+      "ExposedRebars"
+    ],
+    "dataset": {
+      "train": {
+        "images": 621,
+        "boxes": 3256,
+        "polygon_boxes": 6,
+        "excluded_empty_label": 37,
+        "excluded_overlap_candidate": 6,
+        "class_counts": {
+          "Crack": 1064,
+          "ExposedRebars": 784,
+          "Spalling": 866,
+          "stain": 542
+        }
+      },
+      "val": {
+        "images": 169,
+        "boxes": 900,
+        "polygon_boxes": 0,
+        "excluded_empty_label": 7,
+        "excluded_overlap_candidate": 0,
+        "class_counts": {
+          "Crack": 294,
+          "ExposedRebars": 219,
+          "Spalling": 231,
+          "stain": 156
+        }
+      }
+    },
+    "same_images_and_box_coordinates_as_pooled": true,
+    "optimizer": "AdamW",
+    "learning_rate": 0.002,
+    "momentum": 0.9,
+    "warmup_bias_lr": 0.0,
+    "logged_learning_rates_match_pooled": true
+  },
+  "uav_training": {
+    "seed": 42,
+    "image_size": 960,
+    "batch": 16,
+    "same_architecture": true,
+    "differences_in_saved_config": [
+      "model",
+      "name",
+      "save_dir"
+    ]
+  },
+  "uav_models": {
+    "baseline": {
+      "checkpoint": "reports/training/uav_yolo11n_baseline/weights/best.pt",
+      "best_epoch": 37,
+      "completed_epochs": 40,
+      "training_loop_seconds": 141.869,
+      "best_logged_map50": 0.30252,
+      "best_logged_map50_95": 0.16063,
+      "metrics": {
+        "precision": 0.6738813540034934,
+        "recall": 0.29946374929624153,
+        "mAP50": 0.3027661701346709,
+        "mAP50-95": 0.16027259630005325
+      },
+      "per_class": [
+        {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.04169,
+          "mAP75": 0.005,
+          "mAP50-95": 0.0107
+        },
+        {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.40628,
+          "Box-R": 0.2,
+          "Box-F1": 0.26805,
+          "mAP50": 0.20114,
+          "mAP75": 0.195,
+          "mAP50-95": 0.17749
+        },
+        {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.4117,
+          "Box-R": 0.40594,
+          "Box-F1": 0.4088,
+          "mAP50": 0.34023,
+          "mAP75": 0.08346,
+          "mAP50-95": 0.13146
+        },
+        {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.79974,
+          "Box-R": 0.57069,
+          "Box-F1": 0.66607,
+          "mAP50": 0.573,
+          "mAP75": 0.3018,
+          "mAP50-95": 0.3149
+        },
+        {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.64833,
+          "Box-R": 0.275,
+          "Box-F1": 0.38619,
+          "mAP50": 0.32203,
+          "mAP75": 0.07043,
+          "mAP50-95": 0.13258
+        },
+        {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.65717,
+          "Box-R": 0.54,
+          "Box-F1": 0.59285,
+          "mAP50": 0.49437,
+          "mAP75": 0.36002,
+          "mAP50-95": 0.33089
+        },
+        {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.46783,
+          "Box-R": 0.40408,
+          "Box-F1": 0.43362,
+          "mAP50": 0.36901,
+          "mAP75": 0.13017,
+          "mAP50-95": 0.16908
+        },
+        {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.08067,
+          "mAP75": 0.005,
+          "mAP50-95": 0.01509
+        }
+      ]
+    },
+    "roboflow_pooled": {
+      "checkpoint": "reports/training/uav_yolo11n_roboflow_pretrained/weights/best.pt",
+      "best_epoch": 35,
+      "completed_epochs": 40,
+      "training_loop_seconds": 136.471,
+      "best_logged_map50": 0.24611,
+      "best_logged_map50_95": 0.12707,
+      "metrics": {
+        "precision": 0.5488729848473589,
+        "recall": 0.23268967929401635,
+        "mAP50": 0.24627347167290553,
+        "mAP50-95": 0.12564333495195873
+      },
+      "per_class": [
+        {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.25775,
+          "Box-R": 0.1087,
+          "Box-F1": 0.15291,
+          "mAP50": 0.06727,
+          "mAP75": 0.00612,
+          "mAP50-95": 0.02586
+        },
+        {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.35931,
+          "Box-R": 0.2,
+          "Box-F1": 0.25697,
+          "mAP50": 0.20908,
+          "mAP75": 0.19937,
+          "mAP50-95": 0.18205
+        },
+        {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.4025,
+          "Box-R": 0.21782,
+          "Box-F1": 0.28267,
+          "mAP50": 0.21379,
+          "mAP75": 0.07138,
+          "mAP50-95": 0.09655
+        },
+        {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.91999,
+          "Box-R": 0.42857,
+          "Box-F1": 0.58474,
+          "mAP50": 0.44064,
+          "mAP75": 0.09406,
+          "mAP50-95": 0.21415
+        },
+        {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.49645,
+          "Box-R": 0.175,
+          "Box-F1": 0.25878,
+          "mAP50": 0.17144,
+          "mAP75": 0.03663,
+          "mAP50-95": 0.07649
+        },
+        {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.48309,
+          "Box-R": 0.36,
+          "Box-F1": 0.41256,
+          "mAP50": 0.38421,
+          "mAP75": 0.17212,
+          "mAP50-95": 0.20388
+        },
+        {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.47189,
+          "Box-R": 0.37143,
+          "Box-F1": 0.41567,
+          "mAP50": 0.34277,
+          "mAP75": 0.103,
+          "mAP50-95": 0.142
+        },
+        {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.141,
+          "mAP75": 0.0,
+          "mAP50-95": 0.06415
+        }
+      ]
+    },
+    "roboflow_four_class": {
+      "checkpoint": "reports/training/uav_yolo11n_roboflow_four_class/weights/best.pt",
+      "best_epoch": 40,
+      "completed_epochs": 40,
+      "training_loop_seconds": 147.39,
+      "best_logged_map50": 0.2881,
+      "best_logged_map50_95": 0.13257,
+      "metrics": {
+        "precision": 0.32264846654352064,
+        "recall": 0.3340975022993733,
+        "mAP50": 0.2889491473154627,
+        "mAP50-95": 0.1325612364149389
+      },
+      "per_class": [
+        {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.17607,
+          "Box-R": 0.15217,
+          "Box-F1": 0.16325,
+          "mAP50": 0.07225,
+          "mAP75": 0.01541,
+          "mAP50-95": 0.02382
+        },
+        {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.13786,
+          "Box-R": 0.2,
+          "Box-F1": 0.16321,
+          "mAP50": 0.22114,
+          "mAP75": 0.195,
+          "mAP50-95": 0.20559
+        },
+        {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.29667,
+          "Box-R": 0.41584,
+          "Box-F1": 0.34629,
+          "mAP50": 0.32954,
+          "mAP75": 0.0725,
+          "mAP50-95": 0.12365
+        },
+        {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.39888,
+          "Box-R": 0.57143,
+          "Box-F1": 0.46981,
+          "mAP50": 0.51373,
+          "mAP75": 0.19243,
+          "mAP50-95": 0.23733
+        },
+        {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.41922,
+          "Box-R": 0.375,
+          "Box-F1": 0.39588,
+          "mAP50": 0.3126,
+          "mAP75": 0.07757,
+          "mAP50-95": 0.13077
+        },
+        {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.39535,
+          "Box-R": 0.38,
+          "Box-F1": 0.38752,
+          "mAP50": 0.33435,
+          "mAP75": 0.13726,
+          "mAP50-95": 0.16739
+        },
+        {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.34055,
+          "Box-R": 0.42449,
+          "Box-F1": 0.37791,
+          "mAP50": 0.33601,
+          "mAP75": 0.07687,
+          "mAP50-95": 0.13394
+        },
+        {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 0.41659,
+          "Box-R": 0.15385,
+          "Box-F1": 0.22471,
+          "mAP50": 0.19198,
+          "mAP75": 0.0,
+          "mAP50-95": 0.03801
+        }
+      ]
+    }
+  },
+  "four_class_minus": {
+    "baseline": {
+      "metrics_pp": {
+        "precision": -35.12328874599727,
+        "recall": 3.463375300313176,
+        "mAP50": -1.3817022819208213,
+        "mAP50-95": -2.7711359885114364
+      },
+      "per_class_pp": {
+        "Crack": {
+          "mAP50": 3.0559999999999996,
+          "mAP50-95": 1.312,
+          "Box-R": 15.217
+        },
+        "ACrack": {
+          "mAP50": 1.9999999999999991,
+          "mAP50-95": 2.8099999999999987,
+          "Box-R": 0.0
+        },
+        "Efflorescence": {
+          "mAP50": -1.0689999999999977,
+          "mAP50-95": -0.7809999999999997,
+          "Box-R": 0.9899999999999964
+        },
+        "WConccor": {
+          "mAP50": -5.926999999999993,
+          "mAP50-95": -7.757,
+          "Box-R": 0.07399999999999629
+        },
+        "Spalling": {
+          "mAP50": -0.9429999999999994,
+          "mAP50-95": -0.1810000000000006,
+          "Box-R": 9.999999999999998
+        },
+        "Wetspot": {
+          "mAP50": -16.002,
+          "mAP50-95": -16.35,
+          "Box-R": -16.000000000000004
+        },
+        "Rust": {
+          "mAP50": -3.300000000000003,
+          "mAP50-95": -3.5140000000000002,
+          "Box-R": 2.0409999999999986
+        },
+        "ExposedRebars": {
+          "mAP50": 11.131,
+          "mAP50-95": 2.2920000000000003,
+          "Box-R": 15.384999999999998
+        }
+      }
+    },
+    "roboflow_pooled": {
+      "metrics_pp": {
+        "precision": -22.622451830383827,
+        "recall": 10.140782300535694,
+        "mAP50": 4.267567564255714,
+        "mAP50-95": 0.6917901462980158
+      },
+      "per_class_pp": {
+        "Crack": {
+          "mAP50": 0.49799999999999983,
+          "mAP50-95": -0.20400000000000001,
+          "Box-R": 4.3469999999999995
+        },
+        "ACrack": {
+          "mAP50": 1.2060000000000015,
+          "mAP50-95": 2.3540000000000005,
+          "Box-R": 0.0
+        },
+        "Efflorescence": {
+          "mAP50": 11.575,
+          "mAP50-95": 2.71,
+          "Box-R": 19.801999999999996
+        },
+        "WConccor": {
+          "mAP50": 7.309000000000005,
+          "mAP50-95": 2.3180000000000005,
+          "Box-R": 14.285999999999998
+        },
+        "Spalling": {
+          "mAP50": 14.115999999999998,
+          "mAP50-95": 5.427999999999999,
+          "Box-R": 20.0
+        },
+        "Wetspot": {
+          "mAP50": -4.9860000000000015,
+          "mAP50-95": -3.6489999999999996,
+          "Box-R": 2.0000000000000018
+        },
+        "Rust": {
+          "mAP50": -0.6760000000000044,
+          "mAP50-95": -0.8059999999999984,
+          "Box-R": 5.305999999999999
+        },
+        "ExposedRebars": {
+          "mAP50": 5.0980000000000025,
+          "mAP50-95": -2.614,
+          "Box-R": 15.384999999999998
+        }
+      }
+    }
+  },
+  "scope": "One seed, shared UAV validation split. Four-class class supervision and compatible head transfer were tested together."
+}

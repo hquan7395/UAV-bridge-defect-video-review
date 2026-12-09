@@ -1,0 +1,2802 @@
+[
+ {
+  "id": "F001",
+  "img": "bd_img_0325",
+  "box": [
+   1462.5,
+   778.8,
+   1954.9,
+   1787.7
+  ],
+  "cls": "Wetspot",
+  "nruns": 8,
+  "max_score": 0.974,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F002",
+  "img": "bd_img_0298",
+  "box": [
+   3734.2,
+   1992.3,
+   4348.5,
+   2859.4
+  ],
+  "cls": "Wetspot",
+  "nruns": 8,
+  "max_score": 0.958,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F003",
+  "img": "bd_img_0602",
+  "box": [
+   2148.0,
+   1094.2,
+   2208.0,
+   1251.0
+  ],
+  "cls": "Rust",
+  "nruns": 8,
+  "max_score": 0.932,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F004",
+  "img": "bd_img_0010",
+  "box": [
+   3229.7,
+   2647.5,
+   3449.1,
+   2754.7
+  ],
+  "cls": "Rust",
+  "nruns": 8,
+  "max_score": 0.926,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F005",
+  "img": "bd_img_0298",
+  "box": [
+   147.5,
+   196.1,
+   1940.2,
+   834.2
+  ],
+  "cls": "Rust",
+  "nruns": 8,
+  "max_score": 0.924,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F006",
+  "img": "bd_img_0645",
+  "box": [
+   2518.4,
+   920.0,
+   2678.4,
+   1320.0
+  ],
+  "cls": "Wetspot",
+  "nruns": 8,
+  "max_score": 0.906,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F007",
+  "img": "bd_img_0032",
+  "box": [
+   1711.1,
+   1561.2,
+   3709.9,
+   2674.3
+  ],
+  "cls": "ACrack",
+  "nruns": 8,
+  "max_score": 0.902,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F008",
+  "img": "bd_img_0458",
+  "box": [
+   7424.0,
+   1868.8,
+   8012.8,
+   2304.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 8,
+  "max_score": 0.875,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F009",
+  "img": "bd_img_0130",
+  "box": [
+   373.5,
+   1587.0,
+   804.0,
+   1725.0
+  ],
+  "cls": "Spalling",
+  "nruns": 8,
+  "max_score": 0.849,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F010",
+  "img": "bd_img_0026",
+  "box": [
+   1452.0,
+   1584.0,
+   1755.0,
+   1638.0
+  ],
+  "cls": "Crack",
+  "nruns": 8,
+  "max_score": 0.845,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F011",
+  "img": "bd_img_0031",
+  "box": [
+   3099.4,
+   495.9,
+   3962.9,
+   1444.9
+  ],
+  "cls": "Efflorescence",
+  "nruns": 7,
+  "max_score": 0.931,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F012",
+  "img": "bd_img_0298",
+  "box": [
+   1879.3,
+   39.0,
+   2693.4,
+   990.1
+  ],
+  "cls": "Rust",
+  "nruns": 7,
+  "max_score": 0.895,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F013",
+  "img": "bd_img_0325",
+  "box": [
+   4070.6,
+   2162.8,
+   6225.4,
+   2649.9
+  ],
+  "cls": "Rust",
+  "nruns": 7,
+  "max_score": 0.704,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F014",
+  "img": "bd_img_0602",
+  "box": [
+   696.4,
+   1152.0,
+   777.0,
+   1344.0
+  ],
+  "cls": "Rust",
+  "nruns": 6,
+  "max_score": 0.915,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F015",
+  "img": "bd_img_0640",
+  "box": [
+   3580.8,
+   999.2,
+   4092.8,
+   1212.0
+  ],
+  "cls": "Wetspot",
+  "nruns": 6,
+  "max_score": 0.883,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F016",
+  "img": "bd_img_0129",
+  "box": [
+   162.4,
+   107.2,
+   389.6,
+   153.3
+  ],
+  "cls": "Crack",
+  "nruns": 6,
+  "max_score": 0.879,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F017",
+  "img": "bd_img_0463",
+  "box": [
+   0.0,
+   717.4,
+   76.9,
+   819.0
+  ],
+  "cls": "Rust",
+  "nruns": 6,
+  "max_score": 0.868,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F018",
+  "img": "bd_img_0097",
+  "box": [
+   3900.0,
+   3346.5,
+   4777.5,
+   3935.9
+  ],
+  "cls": "Efflorescence",
+  "nruns": 6,
+  "max_score": 0.863,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F019",
+  "img": "bd_img_0149",
+  "box": [
+   1956.0,
+   1239.0,
+   2043.0,
+   1419.0
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.876,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F020",
+  "img": "bd_img_0206",
+  "box": [
+   1032.0,
+   1767.0,
+   1686.0,
+   1941.0
+  ],
+  "cls": "Wetspot",
+  "nruns": 5,
+  "max_score": 0.871,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted_resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F021",
+  "img": "bd_img_0008",
+  "box": [
+   3017.6,
+   3624.2,
+   3276.0,
+   4160.0
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.853,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F022",
+  "img": "bd_img_0129",
+  "box": [
+   3390.0,
+   12.2,
+   3834.0,
+   266.2
+  ],
+  "cls": "Wetspot",
+  "nruns": 5,
+  "max_score": 0.845,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F023",
+  "img": "bd_img_0034",
+  "box": [
+   3.7,
+   1271.4,
+   1688.0,
+   2447.8
+  ],
+  "cls": "ACrack",
+  "nruns": 5,
+  "max_score": 0.813,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted_resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F024",
+  "img": "bd_img_0463",
+  "box": [
+   325.7,
+   418.5,
+   427.5,
+   706.5
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.802,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F025",
+  "img": "bd_img_0140",
+  "box": [
+   1519.5,
+   1212.0,
+   1603.5,
+   1347.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 5,
+  "max_score": 0.784,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F026",
+  "img": "bd_img_0458",
+  "box": [
+   7718.4,
+   2009.6,
+   7820.8,
+   2284.8
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.773,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted_resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F027",
+  "img": "bd_img_0458",
+  "box": [
+   4483.2,
+   1910.4,
+   4790.4,
+   2320.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 5,
+  "max_score": 0.737,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted_resampled",
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F028",
+  "img": "bd_img_0153",
+  "box": [
+   2121.0,
+   1296.0,
+   2367.0,
+   1353.0
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.699,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F029",
+  "img": "bd_img_0026",
+  "box": [
+   2031.0,
+   270.8,
+   2211.0,
+   390.4
+  ],
+  "cls": "Rust",
+  "nruns": 5,
+  "max_score": 0.67,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F030",
+  "img": "bd_img_0307",
+  "box": [
+   5737.9,
+   1044.9,
+   6235.1,
+   1717.1
+  ],
+  "cls": "Wetspot",
+  "nruns": 4,
+  "max_score": 0.937,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F031",
+  "img": "bd_img_0256",
+  "box": [
+   1118.8,
+   1954.6,
+   1652.6,
+   2460.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 4,
+  "max_score": 0.879,
+  "runs": [
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F032",
+  "img": "bd_img_0095",
+  "box": [
+   1005.0,
+   513.8,
+   1141.5,
+   569.2
+  ],
+  "cls": "Rust",
+  "nruns": 4,
+  "max_score": 0.856,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F033",
+  "img": "bd_img_0095",
+  "box": [
+   828.0,
+   1155.0,
+   984.0,
+   1203.0
+  ],
+  "cls": "Rust",
+  "nruns": 4,
+  "max_score": 0.854,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F034",
+  "img": "bd_img_0264",
+  "box": [
+   4.9,
+   503.0,
+   178.2,
+   661.3
+  ],
+  "cls": "Rust",
+  "nruns": 4,
+  "max_score": 0.835,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F035",
+  "img": "bd_img_0055",
+  "box": [
+   1251.8,
+   493.5,
+   1911.0,
+   688.5
+  ],
+  "cls": "ACrack",
+  "nruns": 4,
+  "max_score": 0.791,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F036",
+  "img": "bd_img_0298",
+  "box": [
+   1335.8,
+   1667.2,
+   2554.5,
+   1808.4
+  ],
+  "cls": "Efflorescence",
+  "nruns": 4,
+  "max_score": 0.763,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted",
+   "backgrounds/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F037",
+  "img": "bd_img_0010",
+  "box": [
+   3846.4,
+   3375.7,
+   4090.1,
+   3463.4
+  ],
+  "cls": "Rust",
+  "nruns": 4,
+  "max_score": 0.753,
+  "runs": [
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F038",
+  "img": "bd_img_0592",
+  "box": [
+   1828.5,
+   9.7,
+   1918.5,
+   94.1
+  ],
+  "cls": "Rust",
+  "nruns": 3,
+  "max_score": 0.794,
+  "runs": [
+   "control/unweighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F039",
+  "img": "bd_img_0325",
+  "box": [
+   1763.5,
+   864.6,
+   1936.6,
+   991.3
+  ],
+  "cls": "Efflorescence",
+  "nruns": 3,
+  "max_score": 0.785,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F040",
+  "img": "bd_img_0300",
+  "box": [
+   2993.2,
+   417.7,
+   3714.8,
+   1051.0
+  ],
+  "cls": "Rust",
+  "nruns": 3,
+  "max_score": 0.763,
+  "runs": [
+   "backgrounds/weighted",
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F041",
+  "img": "bd_img_0010",
+  "box": [
+   738.6,
+   3395.2,
+   918.9,
+   3512.1
+  ],
+  "cls": "Rust",
+  "nruns": 3,
+  "max_score": 0.756,
+  "runs": [
+   "backgrounds/weighted",
+   "control/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F042",
+  "img": "bd_img_0153",
+  "box": [
+   1674.0,
+   896.2,
+   2844.0,
+   1049.2
+  ],
+  "cls": "Efflorescence",
+  "nruns": 3,
+  "max_score": 0.749,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F043",
+  "img": "bd_img_0337",
+  "box": [
+   3051.8,
+   2313.8,
+   4884.8,
+   2649.9
+  ],
+  "cls": "Efflorescence",
+  "nruns": 3,
+  "max_score": 0.717,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F044",
+  "img": "bd_img_0653",
+  "box": [
+   2170.8,
+   503.7,
+   2292.3,
+   682.9
+  ],
+  "cls": "Rust",
+  "nruns": 3,
+  "max_score": 0.67,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F045",
+  "img": "bd_img_0026",
+  "box": [
+   1893.0,
+   1989.0,
+   2049.0,
+   2052.0
+  ],
+  "cls": "Rust",
+  "nruns": 3,
+  "max_score": 0.662,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted_resampled",
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F046",
+  "img": "bd_img_0137",
+  "box": [
+   3288.0,
+   1167.0,
+   3828.0,
+   1311.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 3,
+  "max_score": 0.603,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/unweighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F047",
+  "img": "bd_img_0095",
+  "box": [
+   1161.0,
+   529.5,
+   1467.0,
+   588.8
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.856,
+  "runs": [
+   "backgrounds/weighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F048",
+  "img": "bd_img_0097",
+  "box": [
+   2014.6,
+   115.7,
+   3466.1,
+   1332.3
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.841,
+  "runs": [
+   "backgrounds/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F049",
+  "img": "bd_img_0478",
+  "box": [
+   835.5,
+   311.6,
+   940.5,
+   458.6
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.792,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F050",
+  "img": "bd_img_0433",
+  "box": [
+   1797.0,
+   1204.5,
+   1857.0,
+   1314.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 2,
+  "max_score": 0.772,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F051",
+  "img": "bd_img_0478",
+  "box": [
+   775.5,
+   513.0,
+   895.5,
+   594.0
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.752,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F052",
+  "img": "bd_img_0051",
+  "box": [
+   1095.0,
+   432.0,
+   1371.0,
+   517.5
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.736,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F053",
+  "img": "bd_img_0235",
+  "box": [
+   393.8,
+   705.4,
+   753.0,
+   861.0
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.72,
+  "runs": [
+   "backgrounds/resampled",
+   "backgrounds/weighted"
+  ]
+ },
+ {
+  "id": "F054",
+  "img": "bd_img_0479",
+  "box": [
+   1329.0,
+   432.8,
+   1770.0,
+   599.2
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.717,
+  "runs": [
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F055",
+  "img": "bd_img_0058",
+  "box": [
+   6758.4,
+   3003.2,
+   7449.6,
+   3372.8
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.713,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F056",
+  "img": "bd_img_0596",
+  "box": [
+   1554.0,
+   151.9,
+   1920.0,
+   287.2
+  ],
+  "cls": "Efflorescence",
+  "nruns": 2,
+  "max_score": 0.71,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F057",
+  "img": "bd_img_0419",
+  "box": [
+   1740.0,
+   1060.5,
+   1920.0,
+   1273.5
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.676,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F058",
+  "img": "bd_img_0596",
+  "box": [
+   242.1,
+   102.8,
+   312.9,
+   192.4
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.661,
+  "runs": [
+   "control/unweighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F059",
+  "img": "bd_img_0298",
+  "box": [
+   206.6,
+   1182.5,
+   733.7,
+   1304.3
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.658,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F060",
+  "img": "bd_img_0479",
+  "box": [
+   494.2,
+   201.8,
+   645.8,
+   249.8
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.647,
+  "runs": [
+   "backgrounds/weighted_resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F061",
+  "img": "bd_img_0508",
+  "box": [
+   261.4,
+   33.0,
+   1671.0,
+   1186.5
+  ],
+  "cls": "WConccor",
+  "nruns": 2,
+  "max_score": 0.638,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F062",
+  "img": "bd_img_0032",
+  "box": [
+   3997.5,
+   2145.8,
+   4465.5,
+   2886.2
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.637,
+  "runs": [
+   "backgrounds/unweighted",
+   "backgrounds/weighted"
+  ]
+ },
+ {
+  "id": "F063",
+  "img": "bd_img_0031",
+  "box": [
+   3227.6,
+   2062.7,
+   3697.9,
+   2233.7
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.612,
+  "runs": [
+   "control/resampled",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F064",
+  "img": "bd_img_0256",
+  "box": [
+   1160.9,
+   1941.2,
+   2505.8,
+   2574.4
+  ],
+  "cls": "Efflorescence",
+  "nruns": 2,
+  "max_score": 0.611,
+  "runs": [
+   "backgrounds/weighted",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F065",
+  "img": "bd_img_0307",
+  "box": [
+   5567.2,
+   1065.6,
+   5664.8,
+   1184.9
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.6,
+  "runs": [
+   "control/weighted",
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F066",
+  "img": "bd_img_0645",
+  "box": [
+   0.0,
+   801.6,
+   105.2,
+   884.8
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.599,
+  "runs": [
+   "control/resampled",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F067",
+  "img": "bd_img_0106",
+  "box": [
+   4026.8,
+   2676.7,
+   4670.2,
+   2900.8
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.586,
+  "runs": [
+   "backgrounds/weighted",
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F068",
+  "img": "bd_img_0337",
+  "box": [
+   458.9,
+   1667.2,
+   644.1,
+   2071.5
+  ],
+  "cls": "Efflorescence",
+  "nruns": 2,
+  "max_score": 0.585,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F069",
+  "img": "bd_img_0072",
+  "box": [
+   1413.0,
+   1182.0,
+   1491.0,
+   1200.0
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.583,
+  "runs": [
+   "control/unweighted",
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F070",
+  "img": "bd_img_0149",
+  "box": [
+   2410.5,
+   1234.5,
+   2491.5,
+   1423.5
+  ],
+  "cls": "Rust",
+  "nruns": 2,
+  "max_score": 0.57,
+  "runs": [
+   "backgrounds/unweighted",
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F071",
+  "img": "bd_img_0035",
+  "box": [
+   883.5,
+   259.1,
+   949.5,
+   379.1
+  ],
+  "cls": "Efflorescence",
+  "nruns": 2,
+  "max_score": 0.545,
+  "runs": [
+   "backgrounds/resampled",
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F072",
+  "img": "bd_img_0051",
+  "box": [
+   895.5,
+   696.0,
+   1101.0,
+   778.5
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.871,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F073",
+  "img": "bd_img_0051",
+  "box": [
+   193.5,
+   441.8,
+   369.0,
+   507.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.824,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F074",
+  "img": "bd_img_0640",
+  "box": [
+   3203.2,
+   1012.8,
+   3420.8,
+   1220.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.783,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F075",
+  "img": "bd_img_0106",
+  "box": [
+   3729.4,
+   378.7,
+   4197.4,
+   801.3
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.781,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F076",
+  "img": "bd_img_0337",
+  "box": [
+   2993.2,
+   2698.6,
+   5026.1,
+   3127.3
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.781,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F077",
+  "img": "bd_img_0034",
+  "box": [
+   1820.8,
+   759.9,
+   2235.2,
+   1127.7
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.763,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F078",
+  "img": "bd_img_0592",
+  "box": [
+   1686.0,
+   9.8,
+   1827.0,
+   94.7
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.747,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F079",
+  "img": "bd_img_0096",
+  "box": [
+   1857.0,
+   735.0,
+   1920.0,
+   769.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.737,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F080",
+  "img": "bd_img_0596",
+  "box": [
+   228.8,
+   64.6,
+   435.4,
+   195.6
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.737,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F081",
+  "img": "bd_img_0008",
+  "box": [
+   29.2,
+   1367.6,
+   889.7,
+   1452.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.736,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F082",
+  "img": "bd_img_0055",
+  "box": [
+   525.8,
+   585.0,
+   844.5,
+   900.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.727,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F083",
+  "img": "bd_img_0036",
+  "box": [
+   226.9,
+   1108.5,
+   389.6,
+   1239.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.723,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F084",
+  "img": "bd_img_0325",
+  "box": [
+   5206.5,
+   1546.6,
+   5323.5,
+   1670.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.723,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F085",
+  "img": "bd_img_0592",
+  "box": [
+   1548.0,
+   12.0,
+   1692.0,
+   95.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.719,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F086",
+  "img": "bd_img_0653",
+  "box": [
+   1190.7,
+   551.8,
+   2172.8,
+   671.3
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.719,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F087",
+  "img": "bd_img_0325",
+  "box": [
+   3429.6,
+   777.0,
+   3580.7,
+   976.7
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.717,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F088",
+  "img": "bd_img_0137",
+  "box": [
+   1881.0,
+   1170.0,
+   2781.0,
+   1308.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.708,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F089",
+  "img": "bd_img_0307",
+  "box": [
+   5903.6,
+   563.8,
+   6235.1,
+   934.1
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.705,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F090",
+  "img": "bd_img_0095",
+  "box": [
+   586.5,
+   479.2,
+   834.0,
+   543.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.705,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F091",
+  "img": "bd_img_0417",
+  "box": [
+   792.0,
+   1041.0,
+   837.0,
+   1081.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.703,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F092",
+  "img": "bd_img_0505",
+  "box": [
+   1594.5,
+   799.5,
+   1831.5,
+   913.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.702,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F093",
+  "img": "bd_img_0139",
+  "box": [
+   399.8,
+   1258.5,
+   467.2,
+   1404.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.691,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F094",
+  "img": "bd_img_0026",
+  "box": [
+   1989.0,
+   596.2,
+   2169.0,
+   968.2
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.68,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F095",
+  "img": "bd_img_0458",
+  "box": [
+   106.4,
+   3673.6,
+   792.8,
+   4723.2
+  ],
+  "cls": "Wetspot",
+  "nruns": 1,
+  "max_score": 0.677,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F096",
+  "img": "bd_img_0429",
+  "box": [
+   1839.0,
+   984.0,
+   1875.0,
+   1059.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.676,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F097",
+  "img": "bd_img_0653",
+  "box": [
+   1119.8,
+   729.0,
+   2130.3,
+   1134.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.675,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F098",
+  "img": "bd_img_0034",
+  "box": [
+   1772.1,
+   1897.3,
+   2293.7,
+   2769.3
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.671,
+  "runs": [
+   "backgrounds/weighted"
+  ]
+ },
+ {
+  "id": "F099",
+  "img": "bd_img_0140",
+  "box": [
+   2650.5,
+   779.2,
+   2743.5,
+   876.8
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.67,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F100",
+  "img": "bd_img_0026",
+  "box": [
+   2044.5,
+   422.2,
+   2260.5,
+   549.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.666,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F101",
+  "img": "bd_img_0402",
+  "box": [
+   50.2,
+   686.2,
+   1005.8,
+   737.2
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.662,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F102",
+  "img": "bd_img_0417",
+  "box": [
+   916.5,
+   781.5,
+   1297.5,
+   862.5
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.66,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F103",
+  "img": "bd_img_0153",
+  "box": [
+   263.6,
+   275.2,
+   499.9,
+   337.9
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.653,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F104",
+  "img": "bd_img_0647",
+  "box": [
+   386.4,
+   739.2,
+   498.4,
+   820.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.652,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F105",
+  "img": "bd_img_0458",
+  "box": [
+   5670.4,
+   2072.0,
+   5785.6,
+   2305.6
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.649,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F106",
+  "img": "bd_img_0052",
+  "box": [
+   1153.5,
+   488.2,
+   1477.5,
+   679.5
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.649,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F107",
+  "img": "bd_img_0055",
+  "box": [
+   825.0,
+   122.1,
+   930.0,
+   168.6
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.645,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F108",
+  "img": "bd_img_0479",
+  "box": [
+   1338.0,
+   399.8,
+   1530.0,
+   555.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.642,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F109",
+  "img": "bd_img_0096",
+  "box": [
+   0.0,
+   294.0,
+   113.3,
+   330.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.63,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F110",
+  "img": "bd_img_0300",
+  "box": [
+   1031.1,
+   996.2,
+   1547.8,
+   1663.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.627,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F111",
+  "img": "bd_img_0051",
+  "box": [
+   660.8,
+   556.1,
+   722.2,
+   675.4
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.623,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F112",
+  "img": "bd_img_0096",
+  "box": [
+   0.0,
+   51.4,
+   342.9,
+   284.6
+  ],
+  "cls": "ACrack",
+  "nruns": 1,
+  "max_score": 0.623,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F113",
+  "img": "bd_img_0307",
+  "box": [
+   861.0,
+   770.9,
+   1063.4,
+   865.9
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.621,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F114",
+  "img": "bd_img_0479",
+  "box": [
+   1068.0,
+   671.2,
+   1141.5,
+   773.2
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.618,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F115",
+  "img": "bd_img_0244",
+  "box": [
+   4642.6,
+   2252.9,
+   5053.0,
+   2569.3
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.612,
+  "runs": [
+   "backgrounds/weighted"
+  ]
+ },
+ {
+  "id": "F116",
+  "img": "bd_img_0647",
+  "box": [
+   4.9,
+   729.6,
+   129.5,
+   816.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.612,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F117",
+  "img": "bd_img_0096",
+  "box": [
+   270.0,
+   6.4,
+   393.0,
+   447.4
+  ],
+  "cls": "ACrack",
+  "nruns": 1,
+  "max_score": 0.608,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F118",
+  "img": "bd_img_0129",
+  "box": [
+   1662.0,
+   134.3,
+   2238.0,
+   308.2
+  ],
+  "cls": "Wetspot",
+  "nruns": 1,
+  "max_score": 0.603,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F119",
+  "img": "bd_img_0004",
+  "box": [
+   11.1,
+   0.0,
+   186.4,
+   358.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.59,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F120",
+  "img": "bd_img_0227",
+  "box": [
+   2361.0,
+   1005.0,
+   2565.0,
+   1293.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.585,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F121",
+  "img": "bd_img_0190",
+  "box": [
+   27.0,
+   503.6,
+   2610.0,
+   1107.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.582,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F122",
+  "img": "bd_img_0137",
+  "box": [
+   2574.0,
+   1170.0,
+   3414.0,
+   1308.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.576,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F123",
+  "img": "bd_img_0008",
+  "box": [
+   3524.6,
+   868.3,
+   3963.4,
+   1348.1
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.569,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F124",
+  "img": "bd_img_0429",
+  "box": [
+   1701.0,
+   273.8,
+   1884.0,
+   378.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.565,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F125",
+  "img": "bd_img_0190",
+  "box": [
+   1968.0,
+   63.0,
+   3822.0,
+   765.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.564,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F126",
+  "img": "bd_img_0187",
+  "box": [
+   45.0,
+   344.2,
+   2097.0,
+   957.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.56,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F127",
+  "img": "bd_img_0478",
+  "box": [
+   969.0,
+   198.4,
+   1032.0,
+   282.4
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.56,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F128",
+  "img": "bd_img_0256",
+  "box": [
+   1199.2,
+   2055.6,
+   1369.9,
+   2406.4
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.558,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F129",
+  "img": "bd_img_0149",
+  "box": [
+   13.5,
+   972.8,
+   1203.0,
+   1404.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.556,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F130",
+  "img": "bd_img_0325",
+  "box": [
+   1510.0,
+   646.7,
+   1802.5,
+   766.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.553,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F131",
+  "img": "bd_img_0187",
+  "box": [
+   1023.0,
+   2080.5,
+   1617.0,
+   2160.0
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.552,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F132",
+  "img": "bd_img_0153",
+  "box": [
+   2958.0,
+   1303.5,
+   3090.0,
+   1351.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.551,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F133",
+  "img": "bd_img_0596",
+  "box": [
+   362.2,
+   1308.0,
+   465.8,
+   1338.0
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.549,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F134",
+  "img": "bd_img_0492",
+  "box": [
+   114.0,
+   712.5,
+   142.1,
+   837.0
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.549,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F135",
+  "img": "bd_img_0015",
+  "box": [
+   2934.8,
+   1592.9,
+   3159.0,
+   1661.1
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.545,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F136",
+  "img": "bd_img_0187",
+  "box": [
+   2343.0,
+   2025.0,
+   3312.0,
+   2157.0
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.545,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F137",
+  "img": "bd_img_0596",
+  "box": [
+   365.2,
+   78.8,
+   428.2,
+   186.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.544,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F138",
+  "img": "bd_img_0307",
+  "box": [
+   684.9,
+   810.4,
+   769.0,
+   875.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.543,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F139",
+  "img": "bd_img_0429",
+  "box": [
+   9.8,
+   331.1,
+   502.5,
+   424.9
+  ],
+  "cls": "Crack",
+  "nruns": 1,
+  "max_score": 0.535,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F140",
+  "img": "bd_img_0429",
+  "box": [
+   1761.0,
+   522.0,
+   1905.0,
+   793.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.534,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F141",
+  "img": "bd_img_0015",
+  "box": [
+   5850.0,
+   1183.7,
+   6230.2,
+   1368.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.533,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F142",
+  "img": "bd_img_0429",
+  "box": [
+   1815.0,
+   0.0,
+   1899.0,
+   253.3
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.532,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F143",
+  "img": "bd_img_0458",
+  "box": [
+   12.8,
+   2816.0,
+   1272.0,
+   3238.4
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.531,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F144",
+  "img": "bd_img_0187",
+  "box": [
+   2067.0,
+   4.5,
+   3837.0,
+   778.5
+  ],
+  "cls": "Wetspot",
+  "nruns": 1,
+  "max_score": 0.526,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F145",
+  "img": "bd_img_0602",
+  "box": [
+   3102.0,
+   1062.8,
+   3174.0,
+   1194.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.522,
+  "runs": [
+   "backgrounds/weighted"
+  ]
+ },
+ {
+  "id": "F146",
+  "img": "bd_img_0076",
+  "box": [
+   883.5,
+   421.5,
+   1014.0,
+   510.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.521,
+  "runs": [
+   "control/unweighted"
+  ]
+ },
+ {
+  "id": "F147",
+  "img": "bd_img_0255",
+  "box": [
+   500.9,
+   173.8,
+   932.3,
+   405.5
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.521,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F148",
+  "img": "bd_img_0592",
+  "box": [
+   1110.0,
+   936.0,
+   1902.0,
+   1047.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.521,
+  "runs": [
+   "backgrounds/resampled"
+  ]
+ },
+ {
+  "id": "F149",
+  "img": "bd_img_0325",
+  "box": [
+   4502.1,
+   1239.7,
+   4628.8,
+   1405.3
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.52,
+  "runs": [
+   "control/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F150",
+  "img": "bd_img_0433",
+  "box": [
+   1473.8,
+   513.8,
+   1827.0,
+   1431.8
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.516,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F151",
+  "img": "bd_img_0479",
+  "box": [
+   369.0,
+   169.5,
+   417.8,
+   207.8
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.516,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F152",
+  "img": "bd_img_0596",
+  "box": [
+   387.8,
+   1147.5,
+   432.8,
+   1204.5
+  ],
+  "cls": "Spalling",
+  "nruns": 1,
+  "max_score": 0.512,
+  "runs": [
+   "control/weighted"
+  ]
+ },
+ {
+  "id": "F153",
+  "img": "bd_img_0026",
+  "box": [
+   1953.0,
+   1824.0,
+   2067.0,
+   1872.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.512,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F154",
+  "img": "bd_img_0264",
+  "box": [
+   767.8,
+   1770.7,
+   877.5,
+   1838.9
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.51,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F155",
+  "img": "bd_img_0434",
+  "box": [
+   1699.5,
+   694.5,
+   1915.5,
+   828.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.51,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F156",
+  "img": "bd_img_0307",
+  "box": [
+   5533.1,
+   451.8,
+   5659.9,
+   544.4
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.508,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F157",
+  "img": "bd_img_0479",
+  "box": [
+   1611.0,
+   820.5,
+   1650.0,
+   889.5
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.504,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ },
+ {
+  "id": "F158",
+  "img": "bd_img_0038",
+  "box": [
+   1788.0,
+   0.1,
+   1902.0,
+   102.2
+  ],
+  "cls": "WConccor",
+  "nruns": 1,
+  "max_score": 0.501,
+  "runs": [
+   "control/resampled"
+  ]
+ },
+ {
+  "id": "F159",
+  "img": "bd_img_0160",
+  "box": [
+   3438.0,
+   568.1,
+   3702.0,
+   625.1
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.5,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F160",
+  "img": "bd_img_0076",
+  "box": [
+   1272.0,
+   420.8,
+   1587.0,
+   477.0
+  ],
+  "cls": "Efflorescence",
+  "nruns": 1,
+  "max_score": 0.5,
+  "runs": [
+   "backgrounds/unweighted"
+  ]
+ },
+ {
+  "id": "F161",
+  "img": "bd_img_0108",
+  "box": [
+   169.7,
+   1093.6,
+   273.3,
+   1303.0
+  ],
+  "cls": "Rust",
+  "nruns": 1,
+  "max_score": 0.5,
+  "runs": [
+   "backgrounds/weighted_resampled"
+  ]
+ }
+]

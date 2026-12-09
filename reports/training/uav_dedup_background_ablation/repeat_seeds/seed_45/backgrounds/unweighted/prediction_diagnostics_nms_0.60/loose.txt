@@ -1,0 +1,23 @@
+106 unique test images, inference size 1280
+iou10  class-aware    @0.25 P  56.3 R  50.6 F1  53.3 | best F1  53.3 at conf 0.25 (P 56.3 R 50.6)
+iou10  class-agnostic @0.25 P  60.5 R  54.4 F1  57.3 | best F1  57.3 at conf 0.25 (P 60.5 R 54.4)
+iou30  class-aware    @0.25 P  50.1 R  45.1 F1  47.4 | best F1  48.0 at conf 0.30 (P 54.6 R 42.8)
+iou30  class-agnostic @0.25 P  52.6 R  47.3 F1  49.8 | best F1  49.8 at conf 0.25 (P 52.6 R 47.3)
+cover  class-aware    @0.25 P  71.5 R  56.7 F1  63.2 | best F1  64.3 at conf 0.15 (P 66.2 R 62.6)
+cover  class-agnostic @0.25 P  83.4 R  72.3 F1  77.5 | best F1  80.1 at conf 0.05 (P 76.2 R 84.4)
+
+== Class-aware loose metrics at confidence 0.25 with 95% image bootstrap CIs
+  iou10  P 56.26% [50.20%, 62.50%] · R 50.61% [45.25%, 56.18%] · F1 53.28% [48.65%, 57.77%]
+  iou30  P 50.10% [44.15%, 56.31%] · R 45.06% [39.50%, 51.00%] · F1 47.45% [42.37%, 52.40%]
+  cover  P 71.48% [65.39%, 77.55%] · R 56.67% [51.01%, 62.29%] · F1 63.22% [58.35%, 67.79%]
+  Background predictions at confidence >= .50  53  95% CI [36, 71]
+
+per class @ best-F1 conf, class-aware  [IoU>=0.5 | IoU>=0.1 | coverage]
+  Crack          P 31 R 16 F1 21@0.30 | P 44 R 38 F1 41@0.20 | P 40 R 54 F1 46@0.05
+  ACrack         P 60 R 38 F1 46@0.45 | P 57 R 50 F1 53@0.25 | P 57 R 50 F1 53@0.25
+  Efflorescence  P 47 R 32 F1 38@0.45 | P 56 R 50 F1 53@0.35 | P 55 R 70 F1 62@0.05
+  WConccor       P 56 R 42 F1 48@0.35 | P 67 R 50 F1 57@0.35 | P 90 R 58 F1 71@0.30
+  Spalling       P 53 R 37 F1 44@0.30 | P 61 R 43 F1 51@0.30 | P 55 R 61 F1 58@0.05
+  Wetspot        P 31 R 53 F1 40@0.05 | P 58 R 52 F1 55@0.30 | P 73 R 78 F1 75@0.05
+  Rust           P 44 R 45 F1 45@0.20 | P 64 R 55 F1 59@0.25 | P 73 R 71 F1 72@0.15
+  ExposedRebars  P100 R 17 F1 29@0.25 | P 41 R 58 F1 48@0.10 | P 53 R 58 F1 56@0.10

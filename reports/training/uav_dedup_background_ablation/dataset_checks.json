@@ -1,0 +1,584 @@
+{
+  "train_positive_images": 425,
+  "test_images": 106,
+  "test_boxes": 577,
+  "removed_exact_uav_duplicates": 132,
+  "total_exact_duplicates": 0,
+  "unique_test_hashes": 106,
+  "train_and_test_exact_hash_overlap": 0,
+  "positive_training_and_test_files_match_control": true,
+  "background_images": 44,
+  "sources": {
+    "dacl10k": 40,
+    "Roboflow Concrete Bridge Defect v4": 4
+  },
+  "empty_training_background_labels_verified": true,
+  "background_oversampling_repeats": 0,
+  "manifests": {
+    "control": "4974d915c1912ef73a3609947b5f4c61cffa36df60ce56c703b212a3acd24c31",
+    "backgrounds": "d7e1c147ed1e93f0a86ed27d837de0ed563ee5b03a2fab24c9ff47f04ee532ea"
+  },
+  "nearest_uav_dhash": [
+    {
+      "background": "bg_dacl_dacl10k_v2_validation_0773",
+      "nearest_uav_image": "bd_img_0654",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 53
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0823",
+      "nearest_uav_image": "bd_img_0429",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 64
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_validation_0155",
+      "nearest_uav_image": "bd_img_0652",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 68
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3397",
+      "nearest_uav_image": "bd_img_0270",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 68
+    },
+    {
+      "background": "bg_rf_image_0000156",
+      "nearest_uav_image": "bd_img_0654",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 74
+    },
+    {
+      "background": "bg_rf_image_0000378",
+      "nearest_uav_image": "bd_img_0447",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 75
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3402",
+      "nearest_uav_image": "bd_img_0020",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 75
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3309",
+      "nearest_uav_image": "bd_img_0434",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 77
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3438",
+      "nearest_uav_image": "bd_img_0425",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 81
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0866",
+      "nearest_uav_image": "bd_img_0319",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 81
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_5910",
+      "nearest_uav_image": "bd_img_0318",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 81
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4266",
+      "nearest_uav_image": "bd_img_0435",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 84
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0864",
+      "nearest_uav_image": "bd_img_0270",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 85
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3210",
+      "nearest_uav_image": "bd_img_0177",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 85
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_6353",
+      "nearest_uav_image": "bd_img_0425",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 85
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4525",
+      "nearest_uav_image": "bd_img_0030",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 87
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4273",
+      "nearest_uav_image": "bd_img_0006",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 89
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_6327",
+      "nearest_uav_image": "bd_img_0481",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 89
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0828",
+      "nearest_uav_image": "bd_img_0625",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 90
+    },
+    {
+      "background": "bg_rf_image_0000547",
+      "nearest_uav_image": "bd_img_0476",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 91
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_validation_0157",
+      "nearest_uav_image": "bd_img_0034",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 92
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3304",
+      "nearest_uav_image": "bd_img_0262",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 92
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3434",
+      "nearest_uav_image": "bd_img_0006",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 93
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4283",
+      "nearest_uav_image": "bd_img_0618",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 93
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_validation_0147",
+      "nearest_uav_image": "bd_img_0397",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 94
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0883",
+      "nearest_uav_image": "bd_img_0255",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 95
+    },
+    {
+      "background": "bg_rf_image_0000064",
+      "nearest_uav_image": "bd_img_0613",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 95
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_6859",
+      "nearest_uav_image": "bd_img_0509",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 95
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_3313",
+      "nearest_uav_image": "bd_img_0300",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 95
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0853",
+      "nearest_uav_image": "bd_img_0325",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 97
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0781",
+      "nearest_uav_image": "bd_img_0109",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 97
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4286",
+      "nearest_uav_image": "bd_img_0333",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 97
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0854",
+      "nearest_uav_image": "bd_img_0113",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 98
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0816",
+      "nearest_uav_image": "bd_img_0190",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 98
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_2574",
+      "nearest_uav_image": "bd_img_0180",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 98
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_2765",
+      "nearest_uav_image": "bd_img_0211",
+      "nearest_uav_split": "test",
+      "dhash_distance_of_256": 98
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0835",
+      "nearest_uav_image": "bd_img_0053",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 100
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_2773",
+      "nearest_uav_image": "bd_img_0011",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 100
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4517",
+      "nearest_uav_image": "bd_img_0510",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 100
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_4518",
+      "nearest_uav_image": "bd_img_0078",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 101
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0780",
+      "nearest_uav_image": "bd_img_0080",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 101
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0821",
+      "nearest_uav_image": "bd_img_0005",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 102
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_train_0874",
+      "nearest_uav_image": "bd_img_0029",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 102
+    },
+    {
+      "background": "bg_dacl_dacl10k_v2_validation_0649",
+      "nearest_uav_image": "bd_img_0170",
+      "nearest_uav_split": "train",
+      "dhash_distance_of_256": 102
+    }
+  ],
+  "stats": {
+    "control": {
+      "source_manifest_sha256": "4d6d411123e4403a9031b856694f6427c73e81e473eb341c8a40cf5e913ed644",
+      "source_images": 663,
+      "removed_exact_duplicates": 132,
+      "removed_copies_with_different_annotations": 0,
+      "duplicate_representative": "Most annotated boxes, then lowest image ID",
+      "train_images": 425,
+      "test_images": 106,
+      "train_images_after_resampling": 449,
+      "test_target_fraction": 0.2,
+      "class_weight_exponent": 0.5,
+      "size_measure": "Box area in square pixels at whole-image size 1280",
+      "classes": [
+        {
+          "id": 0,
+          "name": "Crack",
+          "total": 250,
+          "train": 200,
+          "test_target": 50,
+          "test": 50,
+          "test_by_size": [
+            16,
+            17,
+            17
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 212,
+          "class_weight": 0.7473992646612974
+        },
+        {
+          "id": 1,
+          "name": "ACrack",
+          "total": 38,
+          "train": 30,
+          "test_target": 8,
+          "test": 8,
+          "test_by_size": [
+            3,
+            2,
+            3
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 45,
+          "class_weight": 1.929776603333916
+        },
+        {
+          "id": 2,
+          "name": "Efflorescence",
+          "total": 597,
+          "train": 477,
+          "test_target": 119,
+          "test": 120,
+          "test_by_size": [
+            40,
+            40,
+            40
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 487,
+          "class_weight": 0.48395889286782223
+        },
+        {
+          "id": 3,
+          "name": "WConccor",
+          "total": 61,
+          "train": 49,
+          "test_target": 12,
+          "test": 12,
+          "test_by_size": [
+            4,
+            4,
+            4
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 73,
+          "class_weight": 1.5099745379881215
+        },
+        {
+          "id": 4,
+          "name": "Spalling",
+          "total": 252,
+          "train": 201,
+          "test_target": 50,
+          "test": 51,
+          "test_by_size": [
+            17,
+            17,
+            17
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 218,
+          "class_weight": 0.7455377442996238
+        },
+        {
+          "id": 5,
+          "name": "Wetspot",
+          "total": 300,
+          "train": 240,
+          "test_target": 60,
+          "test": 60,
+          "test_by_size": [
+            20,
+            20,
+            20
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 253,
+          "class_weight": 0.6822790611962771
+        },
+        {
+          "id": 6,
+          "name": "Rust",
+          "total": 1319,
+          "train": 1055,
+          "test_target": 264,
+          "test": 264,
+          "test_by_size": [
+            88,
+            88,
+            88
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 1137,
+          "class_weight": 0.3254178970764782
+        },
+        {
+          "id": 7,
+          "name": "ExposedRebars",
+          "total": 57,
+          "train": 45,
+          "test_target": 11,
+          "test": 12,
+          "test_by_size": [
+            4,
+            4,
+            4
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 67,
+          "class_weight": 1.5756559985764633
+        }
+      ]
+    },
+    "backgrounds": {
+      "source_manifest_sha256": "4d6d411123e4403a9031b856694f6427c73e81e473eb341c8a40cf5e913ed644",
+      "source_images": 663,
+      "removed_exact_duplicates": 132,
+      "removed_copies_with_different_annotations": 0,
+      "duplicate_representative": "Most annotated boxes, then lowest image ID",
+      "train_images": 469,
+      "test_images": 106,
+      "train_images_after_resampling": 493,
+      "test_target_fraction": 0.2,
+      "class_weight_exponent": 0.5,
+      "size_measure": "Box area in square pixels at whole-image size 1280",
+      "classes": [
+        {
+          "id": 0,
+          "name": "Crack",
+          "total": 250,
+          "train": 200,
+          "test_target": 50,
+          "test": 50,
+          "test_by_size": [
+            16,
+            17,
+            17
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 212,
+          "class_weight": 0.7473992646612974
+        },
+        {
+          "id": 1,
+          "name": "ACrack",
+          "total": 38,
+          "train": 30,
+          "test_target": 8,
+          "test": 8,
+          "test_by_size": [
+            3,
+            2,
+            3
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 45,
+          "class_weight": 1.929776603333916
+        },
+        {
+          "id": 2,
+          "name": "Efflorescence",
+          "total": 597,
+          "train": 477,
+          "test_target": 119,
+          "test": 120,
+          "test_by_size": [
+            40,
+            40,
+            40
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 487,
+          "class_weight": 0.48395889286782223
+        },
+        {
+          "id": 3,
+          "name": "WConccor",
+          "total": 61,
+          "train": 49,
+          "test_target": 12,
+          "test": 12,
+          "test_by_size": [
+            4,
+            4,
+            4
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 73,
+          "class_weight": 1.5099745379881215
+        },
+        {
+          "id": 4,
+          "name": "Spalling",
+          "total": 252,
+          "train": 201,
+          "test_target": 50,
+          "test": 51,
+          "test_by_size": [
+            17,
+            17,
+            17
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 218,
+          "class_weight": 0.7455377442996238
+        },
+        {
+          "id": 5,
+          "name": "Wetspot",
+          "total": 300,
+          "train": 240,
+          "test_target": 60,
+          "test": 60,
+          "test_by_size": [
+            20,
+            20,
+            20
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 253,
+          "class_weight": 0.6822790611962771
+        },
+        {
+          "id": 6,
+          "name": "Rust",
+          "total": 1319,
+          "train": 1055,
+          "test_target": 264,
+          "test": 264,
+          "test_by_size": [
+            88,
+            88,
+            88
+          ],
+          "resampled_class": false,
+          "train_after_resampling": 1137,
+          "class_weight": 0.3254178970764782
+        },
+        {
+          "id": 7,
+          "name": "ExposedRebars",
+          "total": 57,
+          "train": 45,
+          "test_target": 11,
+          "test": 12,
+          "test_by_size": [
+            4,
+            4,
+            4
+          ],
+          "resampled_class": true,
+          "train_after_resampling": 67,
+          "class_weight": 1.5756559985764633
+        }
+      ],
+      "background_images": {
+        "count": 44,
+        "derived_from": "bridge_yolo_detect_dedup",
+        "resampled": false,
+        "by_source": {
+          "dacl10k": 40,
+          "Roboflow Concrete Bridge Defect v4": 4
+        }
+      }
+    }
+  }
+}

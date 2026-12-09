@@ -1,0 +1,697 @@
+{
+  "ultralytics_version": "8.4.209",
+  "checkpoint": "reports/training/uav_yolo11n_1280_native_tiles_ram/weights/best.pt",
+  "validation": {
+    "images": 89,
+    "boxes": 507,
+    "class_counts": {
+      "Crack": 46,
+      "ACrack": 5,
+      "Efflorescence": 101,
+      "WConccor": 7,
+      "Spalling": 40,
+      "Wetspot": 50,
+      "Rust": 245,
+      "ExposedRebars": 13
+    },
+    "unique_image_hashes": 85
+  },
+  "tile_coverage": {
+    "train": {
+      "tiles": 6366,
+      "tiles_without_annotated_boxes": 2536,
+      "tiles_per_source_histogram": {
+        "8": 187,
+        "24": 112,
+        "4": 226,
+        "2": 3,
+        "6": 8,
+        "18": 14,
+        "48": 19,
+        "12": 5
+      },
+      "per_class": {
+        "Crack": {
+          "source_boxes": 276,
+          "full_box_in_some_tile": 216,
+          "intersections_count": 870
+        },
+        "ACrack": {
+          "source_boxes": 51,
+          "full_box_in_some_tile": 16,
+          "intersections_count": 331
+        },
+        "Efflorescence": {
+          "source_boxes": 650,
+          "full_box_in_some_tile": 449,
+          "intersections_count": 2400
+        },
+        "WConccor": {
+          "source_boxes": 69,
+          "full_box_in_some_tile": 49,
+          "intersections_count": 220
+        },
+        "Spalling": {
+          "source_boxes": 268,
+          "full_box_in_some_tile": 216,
+          "intersections_count": 718
+        },
+        "Wetspot": {
+          "source_boxes": 316,
+          "full_box_in_some_tile": 178,
+          "intersections_count": 1299
+        },
+        "Rust": {
+          "source_boxes": 1344,
+          "full_box_in_some_tile": 1043,
+          "intersections_count": 3858
+        },
+        "ExposedRebars": {
+          "source_boxes": 60,
+          "full_box_in_some_tile": 40,
+          "intersections_count": 147
+        }
+      },
+      "geometry_check": {
+        "tiles_checked_against_transformed_boxes": 5,
+        "minimum_visible_area_fraction": 0.1,
+        "estimated_tiles_with_no_boxes_after_geometry_filter": 3132,
+        "estimated_retained_box_rows_after_geometry_filter": {
+          "Crack": 799,
+          "ACrack": 222,
+          "Efflorescence": 1940,
+          "WConccor": 217,
+          "Spalling": 659,
+          "Wetspot": 993,
+          "Rust": 3470,
+          "ExposedRebars": 135
+        }
+      }
+    },
+    "val": {
+      "tiles": 956,
+      "tiles_without_annotated_boxes": 416,
+      "tiles_per_source_histogram": {
+        "24": 18,
+        "4": 20,
+        "8": 43,
+        "18": 1,
+        "48": 1,
+        "6": 3,
+        "12": 1,
+        "2": 2
+      },
+      "per_class": {
+        "Crack": {
+          "source_boxes": 46,
+          "full_box_in_some_tile": 38,
+          "intersections_count": 108
+        },
+        "ACrack": {
+          "source_boxes": 5,
+          "full_box_in_some_tile": 4,
+          "intersections_count": 20
+        },
+        "Efflorescence": {
+          "source_boxes": 101,
+          "full_box_in_some_tile": 59,
+          "intersections_count": 306
+        },
+        "WConccor": {
+          "source_boxes": 7,
+          "full_box_in_some_tile": 3,
+          "intersections_count": 18
+        },
+        "Spalling": {
+          "source_boxes": 40,
+          "full_box_in_some_tile": 33,
+          "intersections_count": 89
+        },
+        "Wetspot": {
+          "source_boxes": 50,
+          "full_box_in_some_tile": 30,
+          "intersections_count": 202
+        },
+        "Rust": {
+          "source_boxes": 245,
+          "full_box_in_some_tile": 194,
+          "intersections_count": 636
+        },
+        "ExposedRebars": {
+          "source_boxes": 13,
+          "full_box_in_some_tile": 10,
+          "intersections_count": 28
+        }
+      }
+    }
+  },
+  "training": {
+    "source_images": 574,
+    "tiles_per_epoch": 6366,
+    "batch": 16,
+    "batches_per_epoch": 398,
+    "batches_trained": 2786,
+    "baseline_batches_trained": 2880,
+    "epochs_trained": 7,
+    "epoch_cap": 7,
+    "best_epoch": 7,
+    "training_loop_seconds": 657.282,
+    "warmup_epochs": 0.27,
+    "seed": 42,
+    "mosaic": false,
+    "geometry": "Native 1280-pixel windows, 20% nominal overlap and border padding where needed. Zoom and translation disabled.",
+    "cache": "Decoded source images cached in RAM. Exact-size cache preflight retains the Ultralytics safety margin."
+  },
+  "tile_trained_evaluations": {
+    "native_1280_tiles": {
+      "metrics": {
+        "precision": 0.17609743469496075,
+        "recall": 0.08093745332829644,
+        "mAP50": 0.027684746103524026,
+        "mAP50-95": 0.007720280242823474
+      },
+      "per_class": {
+        "Crack": {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.10961,
+          "Box-R": 0.17391,
+          "Box-F1": 0.13447,
+          "mAP50": 0.03295,
+          "mAP75": 0.00323,
+          "mAP50-95": 0.00983
+        },
+        "ACrack": {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00724,
+          "mAP75": 0.0,
+          "mAP50-95": 0.00353
+        },
+        "Efflorescence": {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.04312,
+          "Box-R": 0.0495,
+          "Box-F1": 0.04609,
+          "mAP50": 0.00938,
+          "mAP75": 0.00046,
+          "mAP50-95": 0.00209
+        },
+        "WConccor": {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00028,
+          "mAP75": 0.0,
+          "mAP50-95": 3e-05
+        },
+        "Spalling": {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.06843,
+          "Box-R": 0.1,
+          "Box-F1": 0.08126,
+          "mAP50": 0.0282,
+          "mAP75": 0.00015,
+          "mAP50-95": 0.00413
+        },
+        "Wetspot": {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.08234,
+          "Box-R": 0.12,
+          "Box-F1": 0.09766,
+          "mAP50": 0.06382,
+          "mAP75": 0.00348,
+          "mAP50-95": 0.01555
+        },
+        "Rust": {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.10528,
+          "Box-R": 0.20408,
+          "Box-F1": 0.13891,
+          "mAP50": 0.07961,
+          "mAP75": 0.0102,
+          "mAP50-95": 0.02661
+        },
+        "ExposedRebars": {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.0,
+          "mAP75": 0.0,
+          "mAP50-95": 0.0
+        }
+      },
+      "recall_at_minimum_50_percent_precision": {
+        "Crack": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "ACrack": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Efflorescence": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "WConccor": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Spalling": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Wetspot": {
+          "max_recall": 0.02,
+          "precision": 0.9989928953343582,
+          "confidence": 0.6966966966966966
+        },
+        "Rust": {
+          "max_recall": 0.04081632653061224,
+          "precision": 0.5318183680756777,
+          "confidence": 0.5275275275275275
+        },
+        "ExposedRebars": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        }
+      },
+      "speed_ms_per_source_image": {
+        "preprocess": 8.837699270781046,
+        "inference": 24.323419514086012,
+        "loss": 0.00321130422624142,
+        "postprocess": 68.07236242620799
+      },
+      "wall_seconds": 30.61329432699131
+    },
+    "whole_960": {
+      "metrics": {
+        "precision": 0.26835698382436013,
+        "recall": 0.017705597090321278,
+        "mAP50": 0.032250696126896586,
+        "mAP50-95": 0.007142636230912598
+      },
+      "per_class": {
+        "Crack": {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 4e-05,
+          "mAP75": 0.0,
+          "mAP50-95": 0.0
+        },
+        "ACrack": {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.195,
+          "mAP75": 0.0,
+          "mAP50-95": 0.039
+        },
+        "Efflorescence": {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.06433,
+          "Box-R": 0.0396,
+          "Box-F1": 0.04903,
+          "mAP50": 0.01823,
+          "mAP75": 0.00254,
+          "mAP50-95": 0.00538
+        },
+        "WConccor": {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00184,
+          "mAP75": 0.0,
+          "mAP50-95": 0.00037
+        },
+        "Spalling": {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00099,
+          "mAP75": 1e-05,
+          "mAP50-95": 0.00022
+        },
+        "Wetspot": {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00316,
+          "mAP75": 9e-05,
+          "mAP50-95": 0.00056
+        },
+        "Rust": {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.08253,
+          "Box-R": 0.10204,
+          "Box-F1": 0.09125,
+          "mAP50": 0.03876,
+          "mAP75": 0.0042,
+          "mAP50-95": 0.01161
+        },
+        "ExposedRebars": {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.0,
+          "mAP75": 0.0,
+          "mAP50-95": 0.0
+        }
+      },
+      "recall_at_minimum_50_percent_precision": {
+        "Crack": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "ACrack": {
+          "max_recall": 0.2,
+          "precision": 0.732919835723574,
+          "confidence": 0.014014014014014014
+        },
+        "Efflorescence": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "WConccor": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Spalling": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Wetspot": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "Rust": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "ExposedRebars": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        }
+      },
+      "speed_ms_per_source_image": {
+        "preprocess": 0.2779125947547093,
+        "inference": 2.013620270384748,
+        "loss": 0.00022394449209396758,
+        "postprocess": 0.6818538767107752
+      },
+      "wall_seconds": 4.800179301004391
+    }
+  },
+  "whole_image_model_references": {
+    "whole_960": {
+      "metrics": {
+        "precision": 0.45431851003334917,
+        "recall": 0.38983694618684944,
+        "mAP50": 0.34954530314876037,
+        "mAP50-95": 0.17949482733899735
+      },
+      "per_class": [
+        {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.24081,
+          "Box-R": 0.15217,
+          "Box-F1": 0.1865,
+          "mAP50": 0.06687,
+          "mAP75": 0.01017,
+          "mAP50-95": 0.02214
+        },
+        {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.35476,
+          "Box-R": 0.2,
+          "Box-F1": 0.25579,
+          "mAP50": 0.195,
+          "mAP75": 0.195,
+          "mAP50-95": 0.156
+        },
+        {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.37276,
+          "Box-R": 0.47525,
+          "Box-F1": 0.41781,
+          "mAP50": 0.40941,
+          "mAP75": 0.12853,
+          "mAP50-95": 0.17504
+        },
+        {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.61513,
+          "Box-R": 0.68795,
+          "Box-F1": 0.6495,
+          "mAP50": 0.6145,
+          "mAP75": 0.27722,
+          "mAP50-95": 0.34211
+        },
+        {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.38991,
+          "Box-R": 0.375,
+          "Box-F1": 0.38231,
+          "mAP50": 0.36749,
+          "mAP75": 0.09034,
+          "mAP50-95": 0.17338
+        },
+        {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.5949,
+          "Box-R": 0.52,
+          "Box-F1": 0.55494,
+          "mAP50": 0.50415,
+          "mAP75": 0.36752,
+          "mAP50-95": 0.33748
+        },
+        {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.4112,
+          "Box-R": 0.47755,
+          "Box-F1": 0.4419,
+          "mAP50": 0.37385,
+          "mAP75": 0.13854,
+          "mAP50-95": 0.16914
+        },
+        {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 0.65507,
+          "Box-R": 0.23077,
+          "Box-F1": 0.3413,
+          "mAP50": 0.2651,
+          "mAP75": 0.01071,
+          "mAP50-95": 0.06066
+        }
+      ],
+      "recall_at_minimum_50_percent_precision_for_two_classes": {
+        "Crack": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        },
+        "ExposedRebars": {
+          "max_recall": 0.38461538461538464,
+          "precision": 0.5523388764513707,
+          "confidence": 0.11511511511511512
+        }
+      },
+      "speed_ms_per_image_batch16": {
+        "preprocess": 0.47652839403076286,
+        "inference": 1.3504253250410716,
+        "loss": 0.00022809031639206277,
+        "postprocess": 0.5170882580111201
+      }
+    },
+    "native_1280_tiles": {
+      "metrics": {
+        "precision": 0.21850692038941416,
+        "recall": 0.10814545318773226,
+        "mAP50": 0.04556814967236353,
+        "mAP50-95": 0.02016463571330295
+      },
+      "per_class": [
+        {
+          "Class": "Crack",
+          "Images": 29,
+          "Instances": 46,
+          "Box-P": 0.31917,
+          "Box-R": 0.1087,
+          "Box-F1": 0.16216,
+          "mAP50": 0.11613,
+          "mAP75": 0.00371,
+          "mAP50-95": 0.03628
+        },
+        {
+          "Class": "ACrack",
+          "Images": 3,
+          "Instances": 5,
+          "Box-P": 0.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.00384,
+          "mAP75": 0.0,
+          "mAP50-95": 0.00066
+        },
+        {
+          "Class": "Efflorescence",
+          "Images": 47,
+          "Instances": 101,
+          "Box-P": 0.06802,
+          "Box-R": 0.12871,
+          "Box-F1": 0.089,
+          "mAP50": 0.0358,
+          "mAP75": 0.00823,
+          "mAP50-95": 0.0142
+        },
+        {
+          "Class": "WConccor",
+          "Images": 5,
+          "Instances": 7,
+          "Box-P": 0.03904,
+          "Box-R": 0.14286,
+          "Box-F1": 0.06132,
+          "mAP50": 0.00747,
+          "mAP75": 0.0,
+          "mAP50-95": 0.0029
+        },
+        {
+          "Class": "Spalling",
+          "Images": 31,
+          "Instances": 40,
+          "Box-P": 0.04644,
+          "Box-R": 0.1,
+          "Box-F1": 0.06342,
+          "mAP50": 0.01107,
+          "mAP75": 0.00014,
+          "mAP50-95": 0.00254
+        },
+        {
+          "Class": "Wetspot",
+          "Images": 19,
+          "Instances": 50,
+          "Box-P": 0.1584,
+          "Box-R": 0.14,
+          "Box-F1": 0.14863,
+          "mAP50": 0.11227,
+          "mAP75": 0.09227,
+          "mAP50-95": 0.07322
+        },
+        {
+          "Class": "Rust",
+          "Images": 62,
+          "Instances": 245,
+          "Box-P": 0.117,
+          "Box-R": 0.2449,
+          "Box-F1": 0.15835,
+          "mAP50": 0.07796,
+          "mAP75": 0.01804,
+          "mAP50-95": 0.03151
+        },
+        {
+          "Class": "ExposedRebars",
+          "Images": 12,
+          "Instances": 13,
+          "Box-P": 1.0,
+          "Box-R": 0.0,
+          "Box-F1": 0.0,
+          "mAP50": 0.0,
+          "mAP75": 0.0,
+          "mAP50-95": 0.0
+        }
+      ],
+      "recall_at_minimum_50_percent_precision": {
+        "Crack": {
+          "max_recall": 0.10869565217391304,
+          "precision": 0.5412820227635057,
+          "confidence": 0.2922922922922923
+        },
+        "ExposedRebars": {
+          "max_recall": 0.0,
+          "precision": null,
+          "confidence": null
+        }
+      },
+      "elapsed_seconds": 21.12586868001381
+    }
+  },
+  "tile_trained_minus_whole_image_baseline_pp": {
+    "precision": -27.822107533838842,
+    "recall": -30.8899492858553,
+    "mAP50": -32.18605570452364,
+    "mAP50-95": -17.177454709617386
+  },
+  "scope": "Single seed and shared 89-image UAV validation split. Model selection uses that validation split. Approximate batch-budget match. Native tiling and its required geometric augmentation changes were tested together."
+}

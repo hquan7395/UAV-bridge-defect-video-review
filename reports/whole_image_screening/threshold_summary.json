@@ -1,0 +1,26 @@
+[
+  {
+    "method": "absolute",
+    "auroc": 0.4146655231560892,
+    "best_test_balanced_accuracy": 0.5253001715265867,
+    "best_test_cutoff": 0.2777573425051219,
+    "best_test_defects_retained": 15,
+    "best_test_backgrounds_filtered": 40
+  },
+  {
+    "method": "median_offset",
+    "auroc": 0.36513722126929676,
+    "best_test_balanced_accuracy": 0.5310891938250429,
+    "best_test_cutoff": 0.22643179229015534,
+    "best_test_defects_retained": 9,
+    "best_test_backgrounds_filtered": 43
+  },
+  {
+    "method": "median_mad",
+    "auroc": 0.49120926243567753,
+    "best_test_balanced_accuracy": 0.5658233276157805,
+    "best_test_cutoff": 6.081458112538138,
+    "best_test_defects_retained": 26,
+    "best_test_backgrounds_filtered": 39
+  }
+]

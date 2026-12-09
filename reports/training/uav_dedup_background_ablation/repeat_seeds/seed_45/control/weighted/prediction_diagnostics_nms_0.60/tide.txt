@@ -1,0 +1,80 @@
+mapping offset 1 images 106 gt 577 preds 15258
+
+== AP by IoU threshold: class-aware mean over classes / class-agnostic
+IoU0.1: class-aware mAP 47.8  agnostic AP 54.8
+IoU0.3: class-aware mAP 39.2  agnostic AP 42.7
+IoU0.5: class-aware mAP 30.9  agnostic AP 31.3
+IoU0.75: class-aware mAP 11.0  agnostic AP 9.3
+
+== per-class AP50 / AP@0.1 / AP75
+Crack          AP10  30.9 AP30  17.2 AP50  10.5 AP75   1.2
+ACrack         AP10  49.7 AP30  49.7 AP50  40.1 AP75  19.3
+Efflorescence  AP10  51.6 AP30  43.7 AP50  30.6 AP75  10.2
+WConccor       AP10  49.0 AP30  49.0 AP50  44.6 AP75  19.8
+Spalling       AP10  39.4 AP30  37.2 AP50  35.4 AP75  14.9
+Wetspot        AP10  49.1 AP30  46.1 AP50  32.9 AP75  10.8
+Rust           AP10  52.8 AP30  41.9 AP50  33.8 AP75   9.0
+ExposedRebars  AP10  59.5 AP30  28.9 AP50  19.2 AP75   3.2
+
+== GT outcome at conf>=0.25
+  missed (no pred IoU>=.1)                    224  38.8%
+  TP                                          197  34.1%
+  localization (right class, IoU .1-.5)        90  15.6%
+  wrong class + poor box                       53   9.2%
+  class confusion (IoU>=.5, wrong class)       13   2.3%
+  per class [TP, loc, cls, cls+loc, missed]:
+   Crack          [6, 10, 0, 11, 23]
+   ACrack         [3, 1, 0, 2, 2]
+   Efflorescence  [42, 24, 0, 8, 46]
+   WConccor       [4, 1, 1, 1, 5]
+   Spalling       [19, 1, 1, 6, 24]
+   Wetspot        [24, 9, 3, 5, 19]
+   Rust           [96, 42, 6, 16, 104]
+   ExposedRebars  [3, 2, 2, 4, 1]
+  top confusions (GT -> pred): [(('Rust', 'Efflorescence'), 7), (('Rust', 'Wetspot'), 7), (('Crack', 'Rust'), 5), (('Wetspot', 'Efflorescence'), 4), (('Rust', 'Spalling'), 4), (('Efflorescence', 'Wetspot'), 4), (('Efflorescence', 'Rust'), 4), (('ExposedRebars', 'Spalling'), 4), (('Spalling', 'Crack'), 3), (('Spalling', 'Rust'), 3)]
+
+== GT outcome at conf>=0.01
+  TP                                          363  62.9%
+  localization (right class, IoU .1-.5)       105  18.2%
+  missed (no pred IoU>=.1)                     64  11.1%
+  wrong class + poor box                       32   5.5%
+  class confusion (IoU>=.5, wrong class)       13   2.3%
+  per class [TP, loc, cls, cls+loc, missed]:
+   Crack          [25, 12, 1, 6, 6]
+   ACrack         [4, 1, 2, 0, 1]
+   Efflorescence  [65, 30, 1, 8, 16]
+   WConccor       [8, 0, 1, 1, 2]
+   Spalling       [28, 4, 0, 7, 12]
+   Wetspot        [39, 8, 6, 1, 6]
+   Rust           [188, 47, 0, 8, 21]
+   ExposedRebars  [6, 3, 2, 1, 0]
+  top confusions (GT -> pred): [(('Spalling', 'Crack'), 5), (('Efflorescence', 'Wetspot'), 5), (('Crack', 'Rust'), 4), (('Rust', 'Wetspot'), 4), (('Wetspot', 'Efflorescence'), 3), (('Wetspot', 'Rust'), 3), (('Efflorescence', 'Rust'), 3), (('Crack', 'WConccor'), 2), (('Rust', 'Crack'), 2), (('Spalling', 'Rust'), 2)]
+
+== FP outcome at conf>=0.25 {'localization': 130, 'background (no GT IoU>=.1)': 141, 'duplicate': 19, 'wrong class': 39}
+   Crack {'background (no GT IoU>=.1)': 10, 'wrong class': 4, 'localization': 9, 'duplicate': 1}
+   ACrack {'background (no GT IoU>=.1)': 4, 'localization': 1, 'wrong class': 1}
+   Efflorescence {'background (no GT IoU>=.1)': 27, 'duplicate': 6, 'localization': 35, 'wrong class': 11}
+   WConccor {'wrong class': 3, 'localization': 1, 'duplicate': 2, 'background (no GT IoU>=.1)': 1}
+   Spalling {'background (no GT IoU>=.1)': 13, 'wrong class': 5, 'localization': 6}
+   Wetspot {'duplicate': 2, 'localization': 14, 'background (no GT IoU>=.1)': 9, 'wrong class': 3}
+   Rust {'background (no GT IoU>=.1)': 77, 'localization': 61, 'wrong class': 12, 'duplicate': 8}
+   ExposedRebars {'localization': 3}
+  highest-confidence background FPs: [(0.94, 'bd_img_0298', 'Wetspot'), (0.93, 'bd_img_0031', 'Efflorescence'), (0.92, 'bd_img_0325', 'Wetspot'), (0.88, 'bd_img_0298', 'Rust'), (0.87, 'bd_img_0458', 'Efflorescence'), (0.87, 'bd_img_0640', 'Wetspot'), (0.87, 'bd_img_0206', 'Wetspot'), (0.85, 'bd_img_0010', 'Rust'), (0.84, 'bd_img_0026', 'Crack'), (0.84, 'bd_img_0130', 'Spalling'), (0.83, 'bd_img_0463', 'Rust'), (0.82, 'bd_img_0645', 'Wetspot'), (0.82, 'bd_img_0097', 'Efflorescence'), (0.8, 'bd_img_0298', 'Rust'), (0.78, 'bd_img_0640', 'Rust')]
+  background FPs with conf>=0.5: 49
+
+== Annotated-background predictions and 95% image bootstrap CIs
+  confidence >= 0.25  141  95% CI [107, 179]
+  confidence >= 0.50  49  95% CI [32, 68]
+
+== recall (conf>=0.01, IoU>=.5 same class) by GT short side at 1280 px
+  Crack          <8:0/1 8-16:5/8 16-32:9/16 32-64:4/13 >=64:7/12
+  ACrack         <8:0/0 8-16:0/0 16-32:0/0 32-64:0/1 >=64:4/7
+  Efflorescence  <8:0/0 8-16:0/2 16-32:9/18 32-64:22/38 >=64:34/62
+  WConccor       <8:0/0 8-16:0/0 16-32:0/1 32-64:0/0 >=64:8/11
+  Spalling       <8:0/2 8-16:2/10 16-32:12/17 32-64:10/15 >=64:4/7
+  Wetspot        <8:0/0 8-16:0/4 16-32:1/5 32-64:5/8 >=64:33/43
+  Rust           <8:2/5 8-16:13/25 16-32:47/65 32-64:65/85 >=64:61/84
+  ExposedRebars  <8:1/4 8-16:4/5 16-32:1/2 32-64:0/1 >=64:0/0
+  ALL            <8:3/12 8-16:24/54 16-32:79/124 32-64:106/161 >=64:151/226
+
+image sizes [((1920, 1440), 39), ((3840, 2160), 36), ((6240, 4160), 19), ((4096, 2160), 5), ((8192, 6144), 3), ((5472, 3078), 2), ((2592, 1944), 2)]

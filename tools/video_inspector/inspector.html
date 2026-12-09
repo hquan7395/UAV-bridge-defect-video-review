@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bridge video inspector</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --line:#dde1e7; --ink:#1d2330; --muted:#667085; --accent:#1f5fbf; --ok:#1a7f4b; --bad:#b42318; --unsure:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:13px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 8px 0 0; }
+  header label.file { border:1px solid var(--line); border-radius:6px; padding:4px 8px; cursor:pointer; background:#fafbfc; }
+  header label.file input { display:none; }
+  #status { color:var(--muted); }
+  main { flex:1; display:grid; grid-template-columns: 300px 1fr 380px; min-height:0; }
+  aside, section { min-height:0; overflow:auto; }
+  #settings { background:var(--panel); border-right:1px solid var(--line); padding:10px 12px; }
+  #center { display:flex; flex-direction:column; padding:10px; gap:8px; min-width:0; }
+  #findings { background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:14px 0 6px; }
+  h2:first-child { margin-top:2px; }
+  select, button { font:inherit; }
+  .row { display:flex; align-items:center; gap:6px; margin:4px 0; }
+  .row label { flex:1; }
+  .cls { display:grid; grid-template-columns: 16px 1fr 70px; gap:2px 6px; align-items:center; padding:5px 0; border-bottom:1px solid #f0f2f5; }
+  .cls .name { display:flex; align-items:center; gap:5px; }
+  .cls input[type=range] { grid-column: 2 / 4; width:100%; }
+  .cls .val { text-align:right; font-variant-numeric: tabular-nums; }
+  .cls .prec { grid-column: 2 / 4; color:var(--muted); font-size:11.5px; }
+  .dot { width:10px; height:10px; border-radius:2px; display:inline-block; flex:none; }
+  .badge { font-size:10.5px; padding:0 5px; border-radius:8px; background:#fef0c7; color:#93370d; }
+  details { border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  .readout { background:#f2f5fa; border-radius:6px; padding:8px; margin-top:8px; font-variant-numeric: tabular-nums; }
+  .readout div { display:flex; justify-content:space-between; }
+  #stage { position:relative; background:#111; border-radius:6px; flex:1; min-height:240px; overflow:hidden; }
+  #stage video, #stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #stage video { object-fit:contain; }
+  #placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#aab; text-align:center; padding:20px; }
+  #controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #controls button { border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  #timeline { width:100%; height:64px; background:var(--panel); border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+  #flist-head { padding:10px 12px 6px; border-bottom:1px solid var(--line); }
+  #flist { overflow:auto; flex:1; }
+  .sec { padding:6px 12px; background:#f2f4f7; font-weight:600; position:sticky; top:0; z-index:1; border-bottom:1px solid var(--line); }
+  .f { display:grid; grid-template-columns: 96px 1fr; gap:8px; padding:7px 12px; border-bottom:1px solid #eef0f3; cursor:pointer; }
+  .f:hover { background:#f7f9fc; }
+  .f.sel { background:#e8f0fd; outline:2px solid var(--accent); outline-offset:-2px; }
+  .f canvas { width:96px; height:72px; background:#ddd; border-radius:4px; }
+  .f .meta { min-width:0; }
+  .f .top { display:flex; align-items:center; gap:6px; font-weight:600; }
+  .f .sub { color:var(--muted); font-size:12px; }
+  .v { font-size:11px; font-weight:600; padding:0 6px; border-radius:8px; }
+  .v.confirmed { background:#d1fadf; color:var(--ok); } .v.rejected { background:#fee4e2; color:var(--bad); } .v.unsure { background:#fef0c7; color:var(--unsure); }
+  .keys { color:var(--muted); font-size:11.5px; }
+  .keys b { display:inline-block; min-width:16px; text-align:center; border:1px solid var(--line); border-radius:3px; padding:0 3px; background:#fff; color:var(--ink); font-weight:600; }
+  .note { color:var(--muted); font-size:11.5px; }
+  .warn { color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bridge video inspector</h1>
+  <label class="file">Open video… <input type="file" id="fVideo" accept="video/*"></label>
+  <label class="file">Open detections (.detections.json)… <input type="file" id="fJson" accept=".json,application/json"></label>
+  <span id="status">Open a video and its detections file.</span>
+</header>
+<main>
+  <aside id="settings">
+    <h2>Mode</h2>
+    <div class="row"><label for="mode">Preset</label>
+      <select id="mode"><option value="strict">Strict (high precision)</option><option value="thorough">Thorough (screening)</option><option value="custom">Custom</option></select></div>
+    <div class="row"><label for="model">Model</label>
+      <select id="model"><option value="Simple">Simple</option><option value="Complex">Full recipe</option><option value="Both">Both must agree</option></select></div>
+    <h2>Classes and confidence</h2>
+    <div id="classes"></div>
+    <p class="note">"≈ real" is the share of boxes at or above that confidence that matched a labeled defect on the still-image test set (seed 45). Video may differ; labels were incomplete, so true precision is likely higher.</p>
+    <h2>Findings</h2>
+    <div class="row"><label for="minDet">Minimum time on screen (detections)</label><span id="minDetV"></span></div>
+    <input type="range" id="minDet" min="1" max="10" step="1" value="3" style="width:100%">
+    <div class="row"><label for="gap">Join gaps up to (s)</label><span id="gapV"></span></div>
+    <input type="range" id="gap" min="0.2" max="3" step="0.1" value="1" style="width:100%">
+    <details id="lab">
+      <summary>Efficiency lab</summary>
+      <div class="row"><label for="sampling">Frames used</label>
+        <select id="sampling"><option value="all">All processed</option><option value="nth">Every Nth</option><option value="change">On view change</option><option value="key">Keyframes only</option></select></div>
+      <div class="row" id="nthRow"><label for="nth">N</label><input type="range" id="nth" min="2" max="30" step="1" value="5"><span id="nthV"></span></div>
+      <div class="row" id="chgRow"><label for="chg">Change needed</label><input type="range" id="chg" min="0.005" max="0.2" step="0.005" value="0.03"><span id="chgV"></span></div>
+      <div class="row"><label for="blur">Drop blurriest</label><input type="range" id="blur" min="0" max="60" step="5" value="0"><span id="blurV"></span></div>
+    </details>
+    <div class="readout" id="readout"></div>
+    <h2>Review data</h2>
+    <div class="row"><button id="exportCsv">Export findings CSV</button></div>
+    <div class="row"><button id="exportV">Save verdicts</button><label class="file" style="border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer">Load verdicts <input type="file" id="importV" accept=".json" style="display:none"></label></div>
+    <p class="note">Verdicts are kept per video in this browser and survive setting changes. Smooth playback: make a 1080p copy with<br><code>ffmpeg -i in.mp4 -vf scale=-2:1080 -c:v libx264 -crf 20 -an in_1080p.mp4</code> (boxes are stored relative to frame size, so they still line up).</p>
+  </aside>
+  <section id="center">
+    <div id="stage">
+      <video id="vid" playsinline preload="auto"></video>
+      <canvas id="overlay"></canvas>
+      <div id="placeholder">Open a bridge video and its <code>.detections.json</code> (made by precompute_video.py).</div>
+    </div>
+    <div id="controls">
+      <button id="play">Play</button>
+      <button id="back">−1 s</button><button id="fwd">+1 s</button>
+      <label>Speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+      <label><input type="checkbox" id="showBoxes" checked> Boxes</label>
+      <label><input type="checkbox" id="showRaw"> All raw detections</label>
+      <span id="clock" style="margin-left:auto;font-variant-numeric:tabular-nums"></span>
+    </div>
+    <canvas id="timeline" height="64"></canvas>
+  </section>
+  <aside id="findings">
+    <div id="flist-head">
+      <div style="font-weight:600" id="fcount">Findings</div>
+      <div class="keys"><b>↑</b><b>↓</b> move · <b>Y</b> confirm · <b>N</b> reject · <b>U</b> unsure · <b>Space</b> play · <b>B</b> boxes · click a box on the video to find it here</div>
+    </div>
+    <div id="flist"></div>
+  </aside>
+</main>
+<script>
+const CALIB = {"Simple":{"Crack":[[0.05,0.464,233],[0.1,0.512,129],[0.15,0.523,86],[0.2,0.574,54],[0.25,0.545,44],[0.3,0.5,36],[0.35,0.5,30],[0.4,0.458,24],[0.45,0.5,20],[0.5,0.583,12],[0.55,0.625,8],[0.6,0.6,5],[0.65,0.5,4],[0.7,0.333,3],[0.75,0.5,2],[0.8,1.0,1]],"ACrack":[[0.05,0.375,16],[0.1,0.417,12],[0.15,0.556,9],[0.2,0.556,9],[0.25,0.556,9],[0.3,0.625,8],[0.35,0.571,7],[0.4,0.667,6],[0.45,0.667,6],[0.5,0.667,6],[0.55,0.6,5],[0.6,0.667,3],[0.65,1.0,2],[0.7,1.0,2],[0.75,1.0,1],[0.8,1.0,1]],"Efflorescence":[[0.05,0.615,312],[0.1,0.659,208],[0.15,0.704,159],[0.2,0.746,134],[0.25,0.744,117],[0.3,0.75,108],[0.35,0.765,98],[0.4,0.77,87],[0.45,0.762,80],[0.5,0.788,66],[0.55,0.793,58],[0.6,0.78,50],[0.65,0.825,40],[0.7,0.844,32],[0.75,0.92,25],[0.8,0.895,19]],"WConccor":[[0.05,0.652,23],[0.1,0.625,16],[0.15,0.727,11],[0.2,0.727,11],[0.25,0.727,11],[0.3,0.8,10],[0.35,0.778,9],[0.4,0.75,8],[0.45,1.0,3],[0.5,1.0,3],[0.55,1.0,3],[0.6,1.0,3],[0.65,1.0,3],[0.7,1.0,3],[0.75,1.0,2],[0.8,1.0,1]],"Spalling":[[0.05,0.604,134],[0.1,0.691,81],[0.15,0.667,63],[0.2,0.712,52],[0.25,0.72,50],[0.3,0.75,40],[0.35,0.771,35],[0.4,0.741,27],[0.45,0.739,23],[0.5,0.727,22],[0.55,0.684,19],[0.6,0.722,18],[0.65,0.786,14],[0.7,0.818,11],[0.75,0.75,8],[0.8,1.0,4]],"Wetspot":[[0.05,0.667,120],[0.1,0.71,93],[0.15,0.75,76],[0.2,0.823,62],[0.25,0.808,52],[0.3,0.796,49],[0.35,0.773,44],[0.4,0.816,38],[0.45,0.818,33],[0.5,0.812,32],[0.55,0.806,31],[0.6,0.793,29],[0.65,0.786,28],[0.7,0.808,26],[0.75,0.792,24],[0.8,0.762,21]],"Rust":[[0.05,0.666,581],[0.1,0.724,402],[0.15,0.734,323],[0.2,0.756,271],[0.25,0.767,240],[0.3,0.794,209],[0.35,0.805,190],[0.4,0.834,163],[0.45,0.848,145],[0.5,0.863,131],[0.55,0.862,116],[0.6,0.874,95],[0.65,0.89,82],[0.7,0.886,70],[0.75,0.873,63],[0.8,0.898,49]],"ExposedRebars":[[0.05,0.364,44],[0.1,0.368,19],[0.15,0.429,7],[0.2,0.5,4],[0.25,1.0,1],[0.3,1.0,1],[0.35,1.0,1],[0.4,0,0],[0.45,0,0],[0.5,0,0],[0.55,0,0],[0.6,0,0],[0.65,0,0],[0.7,0,0],[0.75,0,0],[0.8,0,0]]},"Complex":{"Crack":[[0.05,0.55,218],[0.1,0.663,101],[0.15,0.677,62],[0.2,0.675,40],[0.25,0.71,31],[0.3,0.682,22],[0.35,0.667,15],[0.4,0.727,11],[0.45,0.667,6],[0.5,0.6,5],[0.55,0.5,4],[0.6,1.0,2],[0.65,1.0,2],[0.7,1.0,2],[0.75,1.0,2],[0.8,1.0,1]],"ACrack":[[0.05,0.417,12],[0.1,0.5,8],[0.15,0.429,7],[0.2,0.5,6],[0.25,0.6,5],[0.3,0.6,5],[0.35,0.6,5],[0.4,0.6,5],[0.45,0.6,5],[0.5,0.6,5],[0.55,0.6,5],[0.6,0.6,5],[0.65,0.6,5],[0.7,0.6,5],[0.75,0.75,4],[0.8,0.667,3]],"Efflorescence":[[0.05,0.61,290],[0.1,0.684,193],[0.15,0.727,150],[0.2,0.738,122],[0.25,0.779,95],[0.3,0.797,79],[0.35,0.803,71],[0.4,0.806,62],[0.45,0.837,49],[0.5,0.854,41],[0.55,0.861,36],[0.6,0.875,32],[0.65,0.923,26],[0.7,0.913,23],[0.75,0.895,19],[0.8,0.923,13]],"WConccor":[[0.05,0.611,18],[0.1,0.647,17],[0.15,0.786,14],[0.2,0.769,13],[0.25,0.833,12],[0.3,0.818,11],[0.35,0.9,10],[0.4,0.889,9],[0.45,0.889,9],[0.5,0.889,9],[0.55,0.875,8],[0.6,0.857,7],[0.65,1.0,4],[0.7,1.0,3],[0.75,1.0,2],[0.8,1.0,2]],"Spalling":[[0.05,0.573,157],[0.1,0.647,102],[0.15,0.716,67],[0.2,0.679,53],[0.25,0.762,42],[0.3,0.757,37],[0.35,0.774,31],[0.4,0.792,24],[0.45,0.773,22],[0.5,0.8,20],[0.55,0.778,18],[0.6,0.812,16],[0.65,0.846,13],[0.7,0.9,10],[0.75,0.9,10],[0.8,0.833,6]],"Wetspot":[[0.05,0.722,115],[0.1,0.783,83],[0.15,0.789,71],[0.2,0.806,62],[0.25,0.782,55],[0.3,0.78,50],[0.35,0.771,48],[0.4,0.795,44],[0.45,0.805,41],[0.5,0.8,40],[0.55,0.758,33],[0.6,0.724,29],[0.65,0.704,27],[0.7,0.667,21],[0.75,0.647,17],[0.8,0.692,13]],"Rust":[[0.05,0.599,756],[0.1,0.653,470],[0.15,0.663,365],[0.2,0.694,291],[0.25,0.727,256],[0.3,0.766,222],[0.35,0.77,196],[0.4,0.794,170],[0.45,0.805,149],[0.5,0.795,132],[0.55,0.848,112],[0.6,0.849,93],[0.65,0.872,78],[0.7,0.881,67],[0.75,0.887,53],[0.8,0.889,45]],"ExposedRebars":[[0.05,0.5,50],[0.1,0.517,29],[0.15,0.565,23],[0.2,0.714,14],[0.25,0.727,11],[0.3,0.714,7],[0.35,0.6,5],[0.4,0.75,4],[0.45,1.0,1],[0.5,1.0,1],[0.55,1.0,1],[0.6,0,0],[0.65,0,0],[0.7,0,0],[0.75,0,0],[0.8,0,0]]}};
+const CLASSES_DEFAULT = ['Crack','ACrack','Efflorescence','WConccor','Spalling','Wetspot','Rust','ExposedRebars'];
+const LOW_REL = new Set(['Crack','ExposedRebars']);
+const STRICT = {
+  Simple:  {Crack:.80, ACrack:.65, Efflorescence:.75, WConccor:.65, Spalling:.80, Wetspot:.20, Rust:.50, ExposedRebars:.65},
+  Complex: {Crack:.60, ACrack:.75, Efflorescence:.50, WConccor:.75, Spalling:.70, Wetspot:.20, Rust:.65, ExposedRebars:.75},
+};
+STRICT.Both = STRICT.Simple;
+const THOROUGH = {Simple:.30, Complex:.25, Both:.30};
+const COLORS = {Crack:'#e6194b', ACrack:'#f58231', Efflorescence:'#4363d8', WConccor:'#911eb4', Spalling:'#9a6324', Wetspot:'#00a3a3', Rust:'#c2410c', ExposedRebars:'#3cb44b'};
+const $ = id => document.getElementById(id);
+
+const S = { data:null, classes:CLASSES_DEFAULT, th:{}, show:{}, findings:[], review:[], sel:-1, verdicts:[], perFrame:new Map(), used:[], videoName:'', thumbs:new Map() };
+let storage = null; try { storage = window.localStorage; storage.getItem('x'); } catch (e) { storage = null; }
+
+function fmtT(t){ if(!isFinite(t)) return '–'; const m=Math.floor(t/60), s=(t-m*60); return m+':'+s.toFixed(1).padStart(4,'0'); }
+function iou(a,b){ const ix=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])), iy=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])); const i=ix*iy, u=(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-i; return u>0?i/u:0; }
+function status(t, warn){ $('status').textContent=t; $('status').className = warn?'warn':''; }
+
+// ---------- settings UI ----------
+function buildClassUI(){
+  const box=$('classes'); box.innerHTML='';
+  for (const k of S.classes){
+    if (S.th[k]===undefined) S.th[k]=.5;
+    if (S.show[k]===undefined) S.show[k]=true;
+    const d=document.createElement('div'); d.className='cls';
+    d.innerHTML=`<input type="checkbox" ${S.show[k]?'checked':''} data-k="${k}" class="sh" aria-label="Show ${k}">
+      <span class="name"><span class="dot" style="background:${COLORS[k]||'#888'}"></span>${k}${LOW_REL.has(k)?' <span class="badge">low reliability</span>':''}</span>
+      <span class="val" id="v_${k}"></span>
+      <input type="range" min="0.05" max="0.95" step="0.05" value="${S.th[k]}" data-k="${k}" class="th" aria-label="${k} confidence">
+      <span class="prec" id="p_${k}"></span>`;
+    box.appendChild(d);
+  }
+  box.querySelectorAll('.th').forEach(el=>el.addEventListener('input',e=>{ S.th[e.target.dataset.k]=+e.target.value; $('mode').value='custom'; refresh(); }));
+  box.querySelectorAll('.sh').forEach(el=>el.addEventListener('change',e=>{ S.show[e.target.dataset.k]=e.target.checked; refresh(); }));
+}
+function applyPreset(){
+  const mode=$('mode').value, m=$('model').value;
+  if (mode==='strict') for (const k of S.classes) S.th[k]=STRICT[m][k] ?? .5;
+  if (mode==='thorough') for (const k of S.classes) S.th[k]=THOROUGH[m];
+  document.querySelectorAll('#classes .th').forEach(el=>{ el.value=S.th[el.dataset.k]; });
+}
+function expectedPrecision(m, k, t){
+  const tab = CALIB && CALIB[m==='Both'?'Simple':m] && CALIB[m==='Both'?'Simple':m][k];
+  if (!tab) return 'no calibration data';
+  let row=null; for (const r of tab) if (r[0] <= t + 1e-9) row=r;
+  if (!row) row=tab[0];
+  if (row[2] < 10) return `too few boxes to estimate (n=${row[2]})`;
+  return `≈ ${Math.round(row[1]*100)}% real (n=${row[2]})` + (m==='Both' ? ' · Simple model; agreement not calibrated' : '');
+}
+function updateLabels(){
+  const m=$('model').value;
+  for (const k of S.classes){ const v=$('v_'+k), p=$('p_'+k); if (v) v.textContent=S.th[k].toFixed(2); if (p) p.textContent=expectedPrecision(m,k,S.th[k]); }
+  $('minDetV').textContent=$('minDet').value; $('gapV').textContent=(+$('gap').value).toFixed(1);
+  $('nthV').textContent=$('nth').value; $('chgV').textContent=(+$('chg').value).toFixed(3); $('blurV').textContent=$('blur').value+'%';
+  const s=$('sampling').value; $('nthRow').style.display = s==='nth'?'':'none'; $('chgRow').style.display = s==='change'?'':'none';
+}
+
+// ---------- core pipeline ----------
+function usedFrames(){
+  const F=S.data.frames; let out=[];
+  const s=$('sampling').value;
+  if (s==='all') out=F.slice();
+  else if (s==='nth'){ const n=+$('nth').value; out=F.filter((f,i)=>i%n===0); }
+  else if (s==='change'){ const tau=+$('chg').value; let acc=Infinity; for (const f of F){ acc += (f.chg||0); if (acc>=tau){ out.push(f); acc=0; } } }
+  else if (s==='key'){ out=F.filter(f=>f.key); if (!out.length) out=F.slice(); }
+  const drop=+$('blur').value;
+  if (drop>0 && F.length){
+    const bs=F.map(f=>f.blur).sort((a,b)=>a-b); const cut=bs[Math.min(bs.length-1, Math.floor(bs.length*drop/100))];
+    out=out.filter(f=>f.blur>=cut);
+  }
+  return out;
+}
+function detsFor(f, m){
+  const cls=S.classes;
+  const conv = d => ({k:cls[d[0]], s:d[1], b:[d[2],d[3],d[4],d[5]]});
+  if (m!=='Both') return (f.d[m]||[]).map(conv);
+  const A=(f.d.Simple||[]).map(conv), B=(f.d.Complex||[]).map(conv), out=[];
+  for (const a of A){ let best=null, bi=0.3; for (const b of B){ if (b.k!==a.k) continue; const v=iou(a.b,b.b); if (v>=bi){ bi=v; best=b; } } if (best) out.push({k:a.k, s:Math.min(a.s,best.s), b:a.b}); }
+  return out;
+}
+function track(frames, m){
+  const gap=+$('gap').value, tracks=[], active=[];
+  for (const f of frames){
+    const dets=detsFor(f,m).sort((a,b)=>b.s-a.s), touched=new Set();
+    for (let j=active.length-1;j>=0;j--) if (f.t-active[j].last.t>gap) active.splice(j,1);
+    for (const d of dets){
+      let best=null, bv=0.3;
+      for (const tr of active){ if (tr.k!==d.k || touched.has(tr)) continue; const v=iou(tr.last.b,d.b); if (v>=bv){ bv=v; best=tr; } }
+      const rec={t:f.t, i:f.i, b:d.b, s:d.s};
+      if (best){ best.dets.push(rec); best.last=rec; touched.add(best); if (d.s>best.best.s) best.best=rec; }
+      else { const tr={k:d.k, dets:[rec], last:rec, best:rec}; tracks.push(tr); active.push(tr); touched.add(tr); }
+    }
+  }
+  return tracks;
+}
+function verdictOf(fd){
+  for (const v of S.verdicts){ if (v.cls!==fd.k) continue; for (const d of fd.dets){ if (Math.abs(d.t-v.t)<=0.5 && iou(d.b,v.box)>=0.3) return v; } }
+  return null;
+}
+function refresh(){
+  updateLabels();
+  if (!S.data) return;
+  const m=$('model').value, minDet=+$('minDet').value;
+  const used=usedFrames(); S.used=used;
+  const tracks=track(used,m); S.tracksAll=tracks;
+  const keep=tracks.filter(t=>S.show[t.k] && t.best.s>=S.th[t.k] && t.dets.length>=minDet);
+  keep.forEach(t=>{ t.start=t.dets[0].t; t.end=t.dets[t.dets.length-1].t; t.mean=t.dets.reduce((a,d)=>a+d.s,0)/t.dets.length; t.v=verdictOf(t); });
+  keep.sort((a,b)=>b.best.s-a.best.s);
+  S.findings=keep.filter(t=>!LOW_REL.has(t.k)); S.review=keep.filter(t=>LOW_REL.has(t.k));
+  S.all=[...S.findings, ...S.review];
+  S.all.forEach((t,i)=>t.id=i);
+  S.perFrame=new Map();
+  for (const t of S.all) for (const d of t.dets){ if (!S.perFrame.has(d.i)) S.perFrame.set(d.i,[]); S.perFrame.get(d.i).push({t, d}); }
+  if (S.sel>=S.all.length) S.sel=S.all.length-1;
+  // readout
+  const tot=S.data.frames.length, rawN=used.reduce((a,f)=>a+detsFor(f,m).length,0);
+  const dur=S.data.duration||1;
+  const conf=S.all.filter(t=>t.v&&t.v.v==='confirmed').length, rej=S.all.filter(t=>t.v&&t.v.v==='rejected').length;
+  const allConf=S.verdicts.filter(v=>v.v==='confirmed').length;
+  const kept=S.verdicts.filter(v=>v.v==='confirmed' && S.all.some(t=>t.k===v.cls && t.dets.some(d=>Math.abs(d.t-v.t)<=0.5 && iou(d.b,v.box)>=0.3))).length;
+  $('readout').innerHTML=`
+    <div><span>Frames used</span><span>${used.length} / ${tot} (${(100*used.length/Math.max(tot,1)).toFixed(0)}%)</span></div>
+    <div><span>Raw detections</span><span>${rawN}</span></div>
+    <div><span>Findings · needs review</span><span>${S.findings.length} · ${S.review.length}</span></div>
+    <div><span>Findings per minute</span><span>${(S.all.length/(dur/60)).toFixed(1)}</span></div>
+    <div><span>Reviewed here: ✓ / ✗</span><span>${conf} / ${rej}${conf+rej?` (${Math.round(100*conf/(conf+rej))}% real)`:''}</span></div>
+    <div><span>Confirmed defects still found</span><span>${allConf?`${kept} / ${allConf}`:'–'}</span></div>`;
+  renderList(); drawTimeline(); drawOverlay();
+}
+
+// ---------- findings list ----------
+function thumbKey(t){ return t.k+'|'+t.best.t+'|'+t.best.b.map(v=>v.toFixed(3)).join(','); }
+function renderList(){
+  const L=$('flist'); L.innerHTML='';
+  $('fcount').textContent=`Findings: ${S.findings.length}  ·  Needs review: ${S.review.length}`;
+  const sec=(title, arr)=>{
+    const h=document.createElement('div'); h.className='sec'; h.textContent=title+` (${arr.length})`; L.appendChild(h);
+    for (const t of arr){
+      const r=document.createElement('div'); r.className='f'+(t.id===S.sel?' sel':''); r.dataset.id=t.id;
+      const v=t.v?`<span class="v ${t.v.v}">${t.v.v}</span>`:'';
+      r.innerHTML=`<canvas width="192" height="144"></canvas><div class="meta">
+        <div class="top"><span class="dot" style="background:${COLORS[t.k]||'#888'}"></span>${t.k} ${v}</div>
+        <div class="sub">confidence ${t.best.s.toFixed(2)} (mean ${t.mean.toFixed(2)})</div>
+        <div class="sub">${fmtT(t.start)}–${fmtT(t.end)} · seen in ${t.dets.length} frames</div></div>`;
+      r.addEventListener('click',()=>select(t.id,true));
+      L.appendChild(r);
+      t.canvas=r.querySelector('canvas');
+      const c=S.thumbs.get(thumbKey(t)); if (c) t.canvas.getContext('2d').drawImage(c,0,0);
+    }
+  };
+  sec('Findings', S.findings);
+  if (S.review.length) sec('Needs review: low-reliability classes', S.review);
+  queueThumbs();
+}
+function select(id, seek){
+  S.sel=id; const t=S.all[id]; if (!t) return;
+  document.querySelectorAll('.f').forEach(el=>el.classList.toggle('sel', +el.dataset.id===id));
+  const el=document.querySelector(`.f[data-id="${id}"]`); if (el) el.scrollIntoView({block:'nearest'});
+  if (seek){ const v=$('vid'); v.pause(); v.currentTime=t.best.t; }
+  drawTimeline(); drawOverlay();
+}
+function setVerdict(val){
+  const t=S.all[S.sel]; if (!t) return;
+  S.verdicts=S.verdicts.filter(v=>!(v.cls===t.k && t.dets.some(d=>Math.abs(d.t-v.t)<=0.5 && iou(d.b,v.box)>=0.3)));
+  S.verdicts.push({cls:t.k, t:t.best.t, box:t.best.b, v:val, conf:t.best.s, at:new Date().toISOString()});
+  saveVerdicts();
+  const keepSel=S.sel; refresh(); select(Math.min(keepSel+1, S.all.length-1), true);
+}
+function saveVerdicts(){ if (storage && S.videoName) try { storage.setItem('vi:'+S.videoName, JSON.stringify(S.verdicts)); } catch(e){} }
+function loadVerdicts(){ S.verdicts=[]; if (storage && S.videoName) try { S.verdicts=JSON.parse(storage.getItem('vi:'+S.videoName)||'[]'); } catch(e){ S.verdicts=[]; } }
+
+// thumbnails from a second, hidden video element
+const tv=document.createElement('video'); tv.muted=true; tv.preload='auto';
+let tq=[], tbusy=false;
+function queueThumbs(){ tq=S.all.filter(t=>!S.thumbs.has(thumbKey(t))); if (!tbusy) nextThumb(); }
+function nextThumb(){
+  if (!tv.src || !tq.length){ tbusy=false; return; }
+  tbusy=true; const t=tq.shift(); const key=thumbKey(t);
+  if (S.thumbs.has(key)){ nextThumb(); return; }
+  const done=()=>{
+    tv.removeEventListener('seeked',done);
+    const W=tv.videoWidth, H=tv.videoHeight, b=t.best.b;
+    const cx=(b[0]+b[2])/2*W, cy=(b[1]+b[3])/2*H; let w=(b[2]-b[0])*W*1.6, h=(b[3]-b[1])*H*1.6;
+    w=Math.max(w, h*4/3, 0.06*W); h=Math.max(h, w*3/4);
+    const c=document.createElement('canvas'); c.width=192; c.height=144; const g=c.getContext('2d');
+    try { g.drawImage(tv, cx-w/2, cy-h/2, w, h, 0, 0, 192, 144);
+      g.strokeStyle=COLORS[t.k]||'#fff'; g.lineWidth=2;
+      g.strokeRect((b[0]*W-(cx-w/2))/w*192, (b[1]*H-(cy-h/2))/h*144, (b[2]-b[0])*W/w*192, (b[3]-b[1])*H/h*144);
+    } catch(e){}
+    S.thumbs.set(key,c); if (t.canvas) t.canvas.getContext('2d').drawImage(c,0,0);
+    setTimeout(nextThumb,0);
+  };
+  tv.addEventListener('seeked',done); tv.currentTime=t.best.t;
+}
+
+// ---------- overlay and timeline ----------
+function videoRect(){
+  const v=$('vid'), st=$('stage'), W=st.clientWidth, H=st.clientHeight, vw=v.videoWidth||16, vh=v.videoHeight||9;
+  const s=Math.min(W/vw, H/vh); return {x:(W-vw*s)/2, y:(H-vh*s)/2, w:vw*s, h:vh*s, W, H};
+}
+function nearestUsed(t){
+  const U=S.used; if (!U||!U.length) return null; let lo=0, hi=U.length-1;
+  while (lo<hi){ const mid=(lo+hi)>>1; if (U[mid].t<t) lo=mid+1; else hi=mid; }
+  let best=U[lo]; if (lo>0 && Math.abs(U[lo-1].t-t)<Math.abs(best.t-t)) best=U[lo-1];
+  return Math.abs(best.t-t)<=0.25 ? best : null;
+}
+function drawOverlay(){
+  const cv=$('overlay'), r=videoRect(); cv.width=r.W*devicePixelRatio; cv.height=r.H*devicePixelRatio;
+  const g=cv.getContext('2d'); g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); g.clearRect(0,0,r.W,r.H);
+  if (!S.data || !$('showBoxes').checked) return;
+  const f=nearestUsed($('vid').currentTime); if (!f) return;
+  const box=(b,col,lw,label)=>{ const x=r.x+b[0]*r.w, y=r.y+b[1]*r.h, w=(b[2]-b[0])*r.w, h=(b[3]-b[1])*r.h;
+    g.strokeStyle=col; g.lineWidth=lw; g.strokeRect(x,y,w,h);
+    if (label){ g.font='12px system-ui, Arial'; const tw=g.measureText(label).width+8; g.fillStyle=col; g.fillRect(x, Math.max(0,y-17), tw, 17); g.fillStyle='#fff'; g.fillText(label, x+4, Math.max(12,y-5)); } };
+  if ($('showRaw').checked) for (const d of detsFor(f,$('model').value)) box(d.b,'rgba(255,255,255,.55)',1,'');
+  for (const {t,d} of (S.perFrame.get(f.i)||[])) box(d.b, COLORS[t.k]||'#fff', t.id===S.sel?3.5:2, `${t.k} ${d.s.toFixed(2)}`);
+}
+function drawTimeline(){
+  const cv=$('timeline'), W=cv.clientWidth; cv.width=W*devicePixelRatio; cv.height=64*devicePixelRatio;
+  const g=cv.getContext('2d'); g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); g.clearRect(0,0,W,64);
+  const dur=($('vid').duration && isFinite($('vid').duration)) ? $('vid').duration : (S.data? S.data.duration:0);
+  if (!dur) return;
+  const X=t=>t/dur*W;
+  g.fillStyle='#eef1f5'; g.fillRect(0,8,W,22); g.fillRect(0,36,W,16);
+  g.fillStyle='#667085'; g.font='10px system-ui, Arial'; g.fillText('findings',4,6+0); g.fillText('needs review',4,62);
+  for (const t of S.findings){ g.fillStyle=COLORS[t.k]||'#888'; g.globalAlpha=t.id===S.sel?1:.75; g.fillRect(X(t.start), 10, Math.max(3,X(t.end)-X(t.start)), 18); }
+  for (const t of S.review){ g.fillStyle=COLORS[t.k]||'#888'; g.globalAlpha=t.id===S.sel?1:.6; g.fillRect(X(t.start), 38, Math.max(3,X(t.end)-X(t.start)), 12); }
+  g.globalAlpha=1; const ct=$('vid').currentTime||0; g.fillStyle='#111'; g.fillRect(X(ct)-1,4,2,52);
+}
+
+// ---------- loading ----------
+$('fVideo').addEventListener('change',e=>{
+  const f=e.target.files[0]; if (!f) return;
+  const url=URL.createObjectURL(f); $('vid').src=url; tv.src=url; S.thumbs=new Map(); $('placeholder').style.display='none';
+  S.videoName=f.name.replace(/_1080p(?=\.)/,''); checkMatch(); loadVerdicts(); refresh();
+  tv.addEventListener('loadeddata',()=>queueThumbs(),{once:true});
+});
+$('fJson').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if (!f) return;
+  try { S.data=JSON.parse(await f.text()); } catch(err){ status('Could not read detections file: '+err.message, true); return; }
+  S.classes=S.data.classes||CLASSES_DEFAULT;
+  const has=m=>S.data.frames.some(fr=>fr.d && fr.d[m]);
+  for (const o of $('model').options) o.disabled = (o.value==='Complex'||o.value==='Both') && !has('Complex');
+  if ($('model').options[$('model').selectedIndex].disabled) $('model').value='Simple';
+  buildClassUI(); applyPreset(); checkMatch(); refresh();
+});
+function checkMatch(){
+  if (!S.data) { status(S.videoName? 'Now open the detections file for '+S.videoName : 'Open a video and its detections file.'); return; }
+  const a=(S.data.video||'').replace(/\.[^.]+$/,''), b=(S.videoName||'').replace(/\.[^.]+$/,'');
+  if (b && a!==b) status(`Detections are for ${S.data.video}, but the video is ${S.videoName}.`, true);
+  else status(`${S.data.video} · ${S.data.width}×${S.data.height} · ${S.data.frames.length} processed frames (every ${S.data.stride}) · NMS ${S.data.settings?.nms_iou ?? '–'}`);
+}
+
+// ---------- controls ----------
+['mode','model'].forEach(id=>$(id).addEventListener('change',()=>{ if ($('mode').value!=='custom') applyPreset(); refresh(); }));
+['minDet','gap','nth','chg','blur'].forEach(id=>$(id).addEventListener('input',refresh));
+$('sampling').addEventListener('change',refresh);
+$('showBoxes').addEventListener('change',drawOverlay); $('showRaw').addEventListener('change',drawOverlay);
+$('play').addEventListener('click',()=>{ const v=$('vid'); v.paused?v.play():v.pause(); });
+$('back').addEventListener('click',()=>{ $('vid').currentTime=Math.max(0,$('vid').currentTime-1); });
+$('fwd').addEventListener('click',()=>{ $('vid').currentTime+=1; });
+$('speed').addEventListener('change',e=>{ $('vid').playbackRate=+e.target.value; });
+$('vid').addEventListener('play',()=>{ $('play').textContent='Pause'; loop(); });
+$('vid').addEventListener('pause',()=>{ $('play').textContent='Play'; });
+$('vid').addEventListener('seeked',()=>{ drawOverlay(); drawTimeline(); tick(); });
+$('vid').addEventListener('loadedmetadata',()=>{ drawOverlay(); drawTimeline(); tick(); });
+function tick(){ $('clock').textContent=fmtT($('vid').currentTime)+' / '+fmtT($('vid').duration); }
+function loop(){ drawOverlay(); drawTimeline(); tick(); if (!$('vid').paused) requestAnimationFrame(loop); }
+$('timeline').addEventListener('click',e=>{
+  const r=e.target.getBoundingClientRect(), dur=$('vid').duration||S.data?.duration||0; if (!dur) return;
+  const t=(e.clientX-r.left)/r.width*dur;
+  const hit=S.all?.find(f=>t>=f.start-0.3 && t<=f.end+0.3);
+  if (hit) select(hit.id,true); else { $('vid').currentTime=t; }
+});
+window.addEventListener('resize',()=>{ drawOverlay(); drawTimeline(); });
+
+// ---------- click a box on the video to find it in the list ----------
+function boxesAt(ev){
+  if (!S.data || !$('showBoxes').checked) return {finding:null, raw:null};
+  const f=nearestUsed($('vid').currentTime); if (!f) return {finding:null, raw:null};
+  const rect=$('overlay').getBoundingClientRect(), r=videoRect();
+  const px=(ev.clientX-rect.left-r.x)/r.w, py=(ev.clientY-rect.top-r.y)/r.h, pad=6/r.w;
+  const inside=b=>px>=b[0]-pad && px<=b[2]+pad && py>=b[1]-pad && py<=b[3]+pad;
+  const area=b=>(b[2]-b[0])*(b[3]-b[1]);
+  let finding=null;   // smallest box under the cursor wins, so nested boxes stay reachable
+  for (const {t,d} of (S.perFrame.get(f.i)||[])) if (inside(d.b) && (!finding || area(d.b)<area(finding.d.b))) finding={t,d};
+  let raw=null;
+  if (!finding && $('showRaw').checked)
+    for (const d of detsFor(f,$('model').value)) if (inside(d.b) && (!raw || area(d.b)<area(raw.d.b))) raw={f,d};
+  return {finding, raw};
+}
+function whyHidden(f, d){
+  const tr=(S.tracksAll||[]).find(t=>t.k===d.k && t.dets.some(x=>x.i===f.i && iou(x.b,d.b)>0.99));
+  const reasons=[];
+  if (!S.show[d.k]) reasons.push(`${d.k} is hidden`);
+  if (tr){
+    if (tr.best.s < S.th[d.k]) reasons.push(`best confidence ${tr.best.s.toFixed(2)} is below the ${d.k} threshold ${S.th[d.k].toFixed(2)}`);
+    if (tr.dets.length < +$('minDet').value) reasons.push(`seen in ${tr.dets.length} frame${tr.dets.length>1?'s':''}, minimum is ${$('minDet').value}`);
+  }
+  return `Not a finding: ${d.k} ${d.s.toFixed(2)} at ${fmtT(f.t)}. ` + (reasons.length ? (r=>r.charAt(0).toUpperCase()+r.slice(1))(reasons.join('; '))+'.' : 'Filtered by the current settings.');
+}
+$('overlay').addEventListener('click',ev=>{
+  const {finding, raw}=boxesAt(ev);
+  if (finding){ $('vid').pause(); select(finding.t.id,false); status(`Selected ${finding.t.k} (confidence ${finding.t.best.s.toFixed(2)}, ${fmtT(finding.t.start)}–${fmtT(finding.t.end)}). Press Y / N / U to review.`); }
+  else if (raw){ $('vid').pause(); status(whyHidden(raw.f, raw.d)); }
+});
+$('overlay').addEventListener('mousemove',ev=>{
+  const {finding, raw}=boxesAt(ev);
+  $('overlay').style.cursor = (finding||raw) ? 'pointer' : 'default';
+  $('overlay').title = finding ? `${finding.t.k} ${finding.d.s.toFixed(2)}: click to find in list` : raw ? `${raw.d.k} ${raw.d.s.toFixed(2)}: click to see why it is not a finding` : '';
+});
+document.addEventListener('keydown',e=>{
+  if (e.target.tagName==='SELECT' || (e.target.tagName==='INPUT' && e.target.type!=='checkbox')) return;
+  const k=e.key.toLowerCase();
+  if (k==='arrowdown'||k==='j'){ e.preventDefault(); select(Math.min((S.sel<0?-1:S.sel)+1,(S.all?.length||1)-1),true); }
+  else if (k==='arrowup'||k==='k'){ e.preventDefault(); select(Math.max(S.sel-1,0),true); }
+  else if (k==='y') setVerdict('confirmed'); else if (k==='n') setVerdict('rejected'); else if (k==='u') setVerdict('unsure');
+  else if (k===' '){ e.preventDefault(); $('play').click(); }
+  else if (k==='b'){ $('showBoxes').checked=!$('showBoxes').checked; drawOverlay(); }
+});
+
+// ---------- export / import ----------
+function download(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('exportCsv').addEventListener('click',()=>{
+  if (!S.data) return;
+  const m=$('model').value, base=(S.data.video||'video').replace(/\.[^.]+$/,'');
+  const settings=`mode=${$('mode').value}; model=${m}; min_detections=${$('minDet').value}; join_gap_s=${$('gap').value}; frames=${$('sampling').value}; drop_blurriest=${$('blur').value}%; thresholds=`+S.classes.map(k=>`${k}:${S.th[k].toFixed(2)}${S.show[k]?'':'(hidden)'}`).join(' ');
+  const rows=[['video','section','class','best_confidence','mean_confidence','frames_seen','start_s','end_s','best_frame_s','x1','y1','x2','y2','verdict','settings']];
+  for (const t of S.all) rows.push([S.data.video, LOW_REL.has(t.k)?'needs review':'finding', t.k, t.best.s.toFixed(3), t.mean.toFixed(3), t.dets.length, t.start.toFixed(2), t.end.toFixed(2), t.best.t.toFixed(2), ...t.best.b.map(v=>v.toFixed(4)), t.v?t.v.v:'', settings]);
+  download(base+'_findings.csv', rows.map(r=>r.map(c=>{ const s=String(c); return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')).join('\n'), 'text/csv');
+});
+$('exportV').addEventListener('click',()=>{ download((S.videoName||'video').replace(/\.[^.]+$/,'')+'_verdicts.json', JSON.stringify({video:S.videoName, verdicts:S.verdicts},null,1), 'application/json'); });
+$('importV').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if (!f) return;
+  try { const j=JSON.parse(await f.text()); S.verdicts=j.verdicts||[]; saveVerdicts(); refresh(); status(`Loaded ${S.verdicts.length} verdicts.`); } catch(err){ status('Could not read verdicts: '+err.message, true); }
+});
+
+buildClassUI(); applyPreset(); updateLabels();
+</script>
+</body>
+</html>
