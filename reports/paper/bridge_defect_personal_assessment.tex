@@ -1,0 +1,28 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\pagestyle{empty}
+
+\title{Personal Assessment\\[0.3em]{\large UAV Bridge Defect Project}}
+\author{Quan Nguyen}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+At first, I wanted to see if a cheap score could tell me whether a UAV image had any defects. I also wanted to train a detector that I would find useful if I were a bridge inspector. The cheap scores flagged most of the background images too, so they would have saved little review time. The simple detector did about as well as the full recipe. Once I looked at the actual predictions, I had a better idea of where both models struggled.
+
+One score per image is hard to make useful when a hairline crack, a broad rust stain, and an area of spalling have such different cues and sizes. Shadows and joints can also score higher than a small defect. Even though we measured contrast in patches, we still reduced those measurements to one image score. My next idea was to match patches against a library of annotated defects. That could capture more kinds of damage, but I would have to check whether searching many patches at several scales saves enough detector work to justify the extra cost.
+
+If I were a bridge inspector, I would use the tool to jump to flagged moments and see the proposed boxes. I would still review unflagged footage because the detector misses too many defects. If I started again, I would set aside footage from different bridges and flights early, collect more examples of rare and subtle defects, and review ambiguous labels. I would judge progress by the time the tool saves an inspector and the defects it still misses.
+
+I regret using vision-language models to review detector outputs without testing them for detection directly. Some are inexpensive enough to try, and offline processing gives more room to trade speed for accuracy. The studies I cited used earlier models, and newer ones seem more capable. I would compare a current VLM with YOLO on the same footage before drawing conclusions about accuracy and cost.
+
+My main research will take most of my time after this course. What I will take from the project is a better idea of how to use AI in that work. This was my first semester using AI models regularly, and I got better at using them to plan experiments, check code, and review my writing. I also got better at knowing when to go back to the code or the data and check an answer myself.
+
+\end{document}
