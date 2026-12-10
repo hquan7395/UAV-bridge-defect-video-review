@@ -84,3 +84,7 @@ python tools/video_inspector/precompute_video.py /path/to/inspection.mp4
 ```
 
 [Video inspector instructions](tools/video_inspector/README.md)
+
+## License
+
+The project software is licensed under [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). See the [manuscript rights notice](reports/paper/RIGHTS.md) for the final paper and its LaTeX source bundle.

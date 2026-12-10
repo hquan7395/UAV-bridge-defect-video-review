@@ -33,6 +33,7 @@ __pycache__/
 # Publish selected evidence and diagnostic source. Keep full run artifacts local.
 /reports/**
 !/reports/**/
+!/reports/paper/RIGHTS.md
 !/reports/paper/bridge_defect_paper_final.pdf
 !/reports/paper/bridge_defect_personal_assessment.tex
 !/reports/paper/bridge_defect_personal_assessment.pdf
